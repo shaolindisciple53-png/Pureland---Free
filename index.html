@@ -236,6 +236,45 @@ body.sheet-print #sheets h3{break-after:avoid}
 
 </style>
 <link rel="icon" href="./favicon.ico">
+<script data-goatcounter="https://oskarmalisz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  var lastPath = location.pathname + location.hash;
+  var trackReady = false;
+  function currentPath() {
+    return location.pathname + location.hash;
+  }
+  function trackView() {
+    var path = currentPath();
+    if (!trackReady) {
+      lastPath = path;
+      return;
+    }
+    if (path === lastPath) return;
+    lastPath = path;
+    try {
+      if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+        window.goatcounter.count({ path: path });
+      }
+    } catch (e) {}
+  }
+  window.addEventListener('hashchange', trackView);
+  if (window.history && typeof history.replaceState === 'function') {
+    var replaceState = history.replaceState;
+    history.replaceState = function () {
+      var result = replaceState.apply(this, arguments);
+      trackView();
+      return result;
+    };
+  }
+  function enableTracking() {
+    lastPath = currentPath();
+    trackReady = true;
+  }
+  if (document.readyState === 'complete') enableTracking();
+  else window.addEventListener('load', enableTracking);
+})();
+</script>
 </head>
 <meta property="og:image" content="./__cursor/preview.png">
 <meta property="og:image:type" content="image/png">
