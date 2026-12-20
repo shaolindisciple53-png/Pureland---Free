@@ -4710,8 +4710,20 @@ function openVideos() {
   window.scrollTo(0, 0);
 }
 function openByTitle(part) {
+  var aliases = {
+    'Generosity — Dana': ['Generosity — Dana', '布施——檀那'],
+    'Right Livelihood — extra long': ['Right Livelihood — extra long', '正命——加长页'],
+    'Generosity — dāna': ['Generosity — dāna', '布施（dāna）'],
+    'How to cultivate blessings and merit': ['How to cultivate blessings and merit', '如何培植福德与功德']
+  };
+  var keys = aliases[part] || [part];
   var found = null;
-  records.forEach(function (r) { if (!found && r.title.indexOf(part) !== -1) found = r; });
+  records.forEach(function (r) {
+    if (found) return;
+    for (var i = 0; i < keys.length; i++) {
+      if (r.title.indexOf(keys[i]) !== -1) { found = r; return; }
+    }
+  });
   if (found) openArticle(found.el, null);
   else showTab('teachings');
 }
