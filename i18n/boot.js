@@ -1,9 +1,36 @@
 /* Apply site language before the main app script builds tabs and grids. */
 (function () {
   var KEY = "plf-site-lang";
-  var lang = "en";
-  try { lang = localStorage.getItem(KEY) || "en"; } catch (e) {}
+
+  function readUrlLang() {
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q === "zh" || q === "ja" || q === "en") return q;
+    } catch (e) {}
+    return null;
+  }
+
+  function persistLang(next) {
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  }
+
+  function urlWithLang(next) {
+    try {
+      var url = new URL(location.href);
+      url.searchParams.set("lang", next);
+      return url.pathname + url.search + url.hash;
+    } catch (e) {
+      return location.pathname + location.search + location.hash;
+    }
+  }
+
+  var urlLang = readUrlLang();
+  var lang = urlLang;
+  if (!lang) {
+    try { lang = localStorage.getItem(KEY) || "en"; } catch (e) { lang = "en"; }
+  }
   if (lang !== "zh" && lang !== "ja") lang = "en";
+  if (urlLang) persistLang(lang);
 
   var ui = (window.PLF_UI && window.PLF_UI[lang]) || null;
   window.PLF = {
@@ -19,8 +46,8 @@
     },
     setLang: function (next) {
       if (next !== "zh" && next !== "ja") next = "en";
-      try { localStorage.setItem(KEY, next); } catch (e) {}
-      location.reload();
+      persistLang(next);
+      location.href = urlWithLang(next);
     }
   };
 
@@ -118,33 +145,40 @@
     });
   }
 
+  function fillZhLibrary(sec, chapters) {
+    var list = sec.querySelector(".lib-list");
+    if (!list) return;
+    list.replaceChildren();
+    chapters.forEach(function (ch, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lib-ch";
+      btn.setAttribute("data-file", ch.file);
+      btn.textContent = /^\d+\.\s/.test(ch.title) ? ch.title : ((i + 1) + ". " + ch.title);
+      btn.addEventListener("click", function () {
+        if (window.PLF && window.PLF.openLib) window.PLF.openLib(sec.id, ch.file);
+      });
+      list.appendChild(btn);
+    });
+  }
+
   function markPending() {
     if (lang === "en") return;
     var translated = window.PLF_ZH_SECTIONS || {};
+    var zhVols = window.PLF_ZH_LIB_VOLS || {};
     document.querySelectorAll("main > section").forEach(function (sec) {
       if (lang === "zh" && translated[sec.id]) return;
-      if (lang === "zh" && sec.id === "purelandsutras") {
+      if (lang === "zh" && zhVols[sec.id]) {
         var h = sec.querySelector("h2");
         var intro = sec.querySelector(".intro");
-        if (h) h.textContent = ui.libHeads.purelandsutras[0];
-        if (intro) intro.textContent = ui.libHeads.purelandsutras[1];
-        var list = sec.querySelector(".lib-list");
-        if (list) {
-          list.replaceChildren();
-          fetch("./library-zh/catalog.json").then(function (r) { return r.json(); }).then(function (data) {
-            (data.chapters || []).forEach(function (ch, i) {
-              var btn = document.createElement("button");
-              btn.type = "button";
-              btn.className = "lib-ch";
-              btn.setAttribute("data-file", ch.file);
-              btn.textContent = (i + 1) + ". " + ch.title;
-              btn.addEventListener("click", function () {
-                if (window.PLF && window.PLF.openLib) window.PLF.openLib(sec.id, ch.file);
-              });
-              list.appendChild(btn);
-            });
-          }).catch(function () {});
+        if (ui && ui.libHeads && ui.libHeads[sec.id]) {
+          if (h) h.textContent = ui.libHeads[sec.id][0];
+          if (intro) intro.textContent = ui.libHeads[sec.id][1];
         }
+        fetch("./library-zh/catalog.json").then(function (r) { return r.json(); }).then(function (data) {
+          var chapters = (data.chapters || []).filter(function (ch) { return ch.vol === sec.id; });
+          if (chapters.length) fillZhLibrary(sec, chapters);
+        }).catch(function () {});
         return;
       }
       if (ui && ui.tabs && ui.tabs[sec.id]) {

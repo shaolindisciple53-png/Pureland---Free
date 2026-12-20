@@ -4179,6 +4179,15 @@ Surāmerayamajjapamādaṭṭhānā veramaṇī-sikkhāpadaṃ samādiyāmi.</p>
 </footer>
 <script src="./i18n/ui.js"></script>
 <script src="./i18n/zh-content.js"></script>
+<script src="./i18n/zh-content-r2.js"></script>
+<script src="./i18n/zh-content-r2-core.js"></script>
+<script src="./i18n/zh-content-r2-platform.js"></script>
+<script src="./i18n/zh-content-r2-masters.js"></script>
+<script src="./i18n/zh-content-r2-life.js"></script>
+<script src="./i18n/zh-content-r2-ref.js"></script>
+<script src="./i18n/zh-content-r2-doctrine.js"></script>
+<script src="./i18n/zh-content-r2-buddha.js"></script>
+<script src="./i18n/zh-content-r2-maps.js"></script>
 <script src="./i18n/boot.js"></script>
 <script>
 (function () {
@@ -4701,8 +4710,20 @@ function openVideos() {
   window.scrollTo(0, 0);
 }
 function openByTitle(part) {
+  var aliases = {
+    'Generosity — Dana': ['Generosity — Dana', '布施——檀那'],
+    'Right Livelihood — extra long': ['Right Livelihood — extra long', '正命——加长页'],
+    'Generosity — dāna': ['Generosity — dāna', '布施（dāna）'],
+    'How to cultivate blessings and merit': ['How to cultivate blessings and merit', '如何培植福德与功德']
+  };
+  var keys = aliases[part] || [part];
   var found = null;
-  records.forEach(function (r) { if (!found && r.title.indexOf(part) !== -1) found = r; });
+  records.forEach(function (r) {
+    if (found) return;
+    for (var i = 0; i < keys.length; i++) {
+      if (r.title.indexOf(keys[i]) !== -1) { found = r; return; }
+    }
+  });
   if (found) openArticle(found.el, null);
   else showTab('teachings');
 }
@@ -5388,11 +5409,24 @@ var libWait = null;
 function loadCatalog() {
   if (LIB) return Promise.resolve(LIB);
   if (!libWait) {
-    var catUrl = (window.PLF && PLF.lang === 'zh') ? './library-zh/catalog.json' : './library/catalog.json';
-    libWait = fetch(catUrl).then(function (r) { return r.json(); }).then(function (data) {
-      LIB = data.chapters || [];
-      return LIB;
-    });
+    if (window.PLF && PLF.lang === 'zh') {
+      libWait = Promise.all([
+        fetch('./library-zh/catalog.json').then(function (r) { return r.json(); }),
+        fetch('./library/catalog.json').then(function (r) { return r.json(); })
+      ]).then(function (pair) {
+        var zh = (pair[0] && pair[0].chapters) || [];
+        var en = (pair[1] && pair[1].chapters) || [];
+        var zhVols = {};
+        zh.forEach(function (ch) { zhVols[ch.vol] = true; });
+        LIB = zh.concat(en.filter(function (ch) { return !zhVols[ch.vol]; }));
+        return LIB;
+      });
+    } else {
+      libWait = fetch('./library/catalog.json').then(function (r) { return r.json(); }).then(function (data) {
+        LIB = data.chapters || [];
+        return LIB;
+      });
+    }
   }
   return libWait;
 }
