@@ -10,6 +10,7 @@
 html,body{overflow-x:hidden;max-width:100%;margin:0}
 html{background:var(--obsidian);color-scheme:dark}
 body{background:var(--obsidian);color:var(--cream);font-family:Georgia,'Times New Roman',serif;line-height:1.7;min-width:0;padding-bottom:6.4rem}
+html[lang="zh-Hans"] body,html[lang="ja"] body{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun","WenQuanYi Micro Hei","Hiragino Sans","Yu Gothic",Georgia,serif}
 img,svg,video{max-width:100%;height:auto}
 img{height:auto}
 h1,h2,h3,p,li,td,th,caption,blockquote,figcaption{overflow-wrap:break-word}
@@ -21,7 +22,12 @@ button,input,select{font-family:inherit;max-width:100%}
 .brandtext{min-width:0}
 .brand{margin:0;font-size:.72rem;font-weight:bold;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-bright);line-height:1.35}
 .tagline{margin:.18rem 0 0;color:#f3efe6;font-size:.86rem;line-height:1.4}
-.langrow{display:flex;justify-content:flex-end;align-items:center;gap:.4rem;flex-wrap:wrap;padding:.2rem .85rem .45rem;min-width:0}
+.langrow{display:flex;justify-content:center;align-items:center;gap:.4rem;flex-wrap:wrap;padding:.35rem .75rem .5rem;min-width:0}
+.langswitch{display:flex;justify-content:center;align-items:center;gap:.2rem;flex-wrap:wrap;width:100%;max-width:100%;min-width:0}
+.langswitch button{border:1px solid var(--gold);background:transparent;color:#f8f4ec;border-radius:999px;padding:.4rem .78rem;font-weight:bold;cursor:pointer;font-size:.95rem;line-height:1.2}
+.langswitch button.on{background:var(--gold);color:#0e1c3a}
+.langswitch .sep{color:var(--gold-bright);padding:0 .12rem;font-weight:bold}
+.i18n-banner{background:#102246;border:1px solid rgba(232,193,90,.45);border-radius:.8rem;padding:.7rem .85rem;margin:.55rem 0 .9rem;color:#f3e2ae;text-align:left;line-height:1.45}
 .lang-ico{color:var(--gold-bright);font-weight:bold;letter-spacing:-.03em;font-size:.95rem;flex:none}
 .langrow label{color:var(--gold-bright);font-weight:bold;font-size:.95rem}
 .langrow select,.langbox select{border-radius:999px;padding:.42rem .8rem;font-weight:bold;border:1px solid var(--gold);background:#102246;color:#f3efe6;max-width:100%}
@@ -362,9 +368,14 @@ body.sheet-print #sheets h3{break-after:avoid}
 </div>
 </div>
 <div class="langrow">
-<span class="lang-ico" aria-hidden="true">文A</span>
-<label for="header-lang">Language</label>
-<select id="header-lang" aria-label="Language"></select>
+<div class="langswitch" id="site-lang" role="group" aria-label="English | 中文 | 日本語">
+<button type="button" data-lang="en" aria-pressed="true">English</button>
+<span class="sep" aria-hidden="true">|</span>
+<button type="button" data-lang="zh" aria-pressed="false">中文</button>
+<span class="sep" aria-hidden="true">|</span>
+<button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+</div>
+<select id="header-lang" class="visually-hidden" aria-label="Language" hidden></select>
 </div>
 <nav class="tabs" id="tabs" aria-label="Sections"></nav>
 
@@ -4101,6 +4112,9 @@ Surāmerayamajjapamādaṭṭhānā veramaṇī-sikkhāpadaṃ samādiyāmi.</p>
 <p>Pure Land Free · Buddhist Teachings — one plain index.html, no external files, no compression.</p>
 <p>Source at top · Original first · NOT original explanation after. Namo Amitabha Buddha.</p>
 </footer>
+<script src="./i18n/ui.js"></script>
+<script src="./i18n/zh-content.js"></script>
+<script src="./i18n/boot.js"></script>
 <script>
 (function () {
 var LANGS3 = [{"label":"English","phrase":"Namo Amitabha Buddha","say":"Nah-moh Ah-mee-tah-bah Buddha","note":"“I take refuge in Amitabha Buddha.”"},{"label":"中文 Chinese","phrase":"南无阿弥陀佛","say":"Nánmó Āmítuó Fó · Nianfo 念佛","note":"Reciting the Buddha's name is called Nianfo in Chinese."},{"label":"日本語 Japanese","phrase":"南無阿弥陀仏","say":"Namu Amida Butsu · Nianfo 念佛","note":"In Japanese the same Name is read Namu Amida Butsu. Here we call the practice Nianfo."}];
@@ -4224,7 +4238,7 @@ var practice = document.getElementById('practice');
 if (practice) {
   var note = document.createElement('p');
   note.className = 'nianfo-line';
-  note.textContent = 'Reciting the Buddha’s name is nianfo practice.';
+  note.textContent = (window.PLF && PLF.t) ? PLF.t('nianfoLine', 'Reciting the Buddha’s name is nianfo practice.') : 'Reciting the Buddha’s name is nianfo practice.';
   var intro = practice.querySelector('.intro');
   if (intro) intro.insertAdjacentElement('afterend', note);
   else practice.insertBefore(note, practice.firstChild);
@@ -4238,7 +4252,8 @@ function usesGrid(section) {
   return directArticles(section).length >= 5;
 }
 function tabLabel(section) {
-  return TAB_NAMES[section.id] || (section.querySelector('h2') ? section.querySelector('h2').textContent : section.id);
+  var fallback = TAB_NAMES[section.id] || (section.querySelector('h2') ? section.querySelector('h2').textContent : section.id);
+  return (window.PLF && window.PLF.tabName) ? window.PLF.tabName(section.id, fallback) : fallback;
 }
 function articleTitle(article) {
   var h = article.querySelector('h3');
@@ -4253,10 +4268,10 @@ function articleSource(article) {
   return s ? s.textContent.replace(/\s+/g, ' ').trim() : '';
 }
 function articleSub(article) {
-  var bits = ['original text first'];
-  if (article.querySelector('table')) bits.push('table');
-  bits.push('NOT original explanation after');
-  return 'Tap: ' + bits.join(' · ');
+  var bits = [(window.PLF && PLF.t) ? PLF.t('originalFirst', 'original text first') : 'original text first'];
+  if (article.querySelector('table')) bits.push((window.PLF && PLF.t) ? PLF.t('tableWord', 'table') : 'table');
+  bits.push((window.PLF && PLF.t) ? PLF.t('notOriginalAfter', 'NOT original explanation after') : 'NOT original explanation after');
+  return ((window.PLF && PLF.t) ? PLF.t('tapPrefix', 'Tap: ') : 'Tap: ') + bits.join(' · ');
 }
 
 var grids = {};
@@ -4270,14 +4285,14 @@ sections.forEach(function (section) {
   box.className = 'tapbox';
   var title = document.createElement('p');
   title.className = 'tap-title';
-  title.textContent = 'Tap one — each has its own long page';
+  title.textContent = (window.PLF && PLF.t) ? PLF.t('tapOne', 'Tap one — each has its own long page') : 'Tap one — each has its own long page';
   var grid = document.createElement('div');
   grid.className = 'pickgrid';
   box.appendChild(title);
   box.appendChild(grid);
   var listHead = document.createElement('p');
   listHead.className = 'tap-title';
-  listHead.textContent = 'Tap a link — each one has its own detailed page';
+  listHead.textContent = (window.PLF && PLF.t) ? PLF.t('tapLink', 'Tap a link — each one has its own detailed page') : 'Tap a link — each one has its own detailed page';
   var list = document.createElement('div');
   list.className = 'fulllist';
   picker.appendChild(box);
@@ -4371,17 +4386,17 @@ sections.forEach(function (section) {
     var back = document.createElement('button');
     back.type = 'button';
     back.className = 'back';
-    back.textContent = '← Back to ' + tabLabel(section);
+    back.textContent = ((window.PLF && PLF.t) ? PLF.t('backTo', '← Back to ') : '← Back to ') + ' ' + tabLabel(section);
     var pager = document.createElement('div');
     pager.className = 'pager';
     var prev = document.createElement('button');
     prev.type = 'button';
     prev.className = 'prev';
-    prev.textContent = 'Previous';
+    prev.textContent = (window.PLF && PLF.t) ? PLF.t('previous', 'Previous') : 'Previous';
     var next = document.createElement('button');
     next.type = 'button';
     next.className = 'next';
-    next.textContent = 'Next';
+    next.textContent = (window.PLF && PLF.t) ? PLF.t('next', 'Next') : 'Next';
     pager.appendChild(prev);
     pager.appendChild(next);
     el.appendChild(back);
@@ -4420,9 +4435,9 @@ function addTab(id, label) {
   tabs.appendChild(b);
   tabButtons.push(b);
 }
-addTab('home', 'Home');
+addTab('home', (window.PLF && PLF.t) ? PLF.t('home', 'Home') : 'Home');
 ordered.forEach(function (item) {
-  if (item === '__videos__') addTab('__videos__', 'Videos');
+  if (item === '__videos__') addTab('__videos__', (window.PLF && PLF.t) ? PLF.t('videos', 'Videos') : 'Videos');
   else addTab(item.id, tabLabel(item));
 });
 
@@ -4539,18 +4554,19 @@ function openHub(id) {
   var back = document.createElement('button');
   back.type = 'button';
   back.className = 'back';
-  back.textContent = '← Home';
+  back.textContent = (window.PLF && PLF.t) ? PLF.t('backHome', '← Home') : '← Home';
   back.addEventListener('click', function () { showTab('home'); });
   var h2 = document.createElement('h2');
-  h2.textContent = spec.title;
+  var hubPair = (window.PLF && PLF.ui && PLF.ui.hubs && PLF.ui.hubs[id]) ? PLF.ui.hubs[id] : null;
+  h2.textContent = hubPair ? hubPair[0] : spec.title;
   var intro = document.createElement('p');
   intro.className = 'intro';
-  intro.textContent = spec.intro;
+  intro.textContent = hubPair ? hubPair[1] : spec.intro;
   var box = document.createElement('div');
   box.className = 'tapbox';
   var head = document.createElement('p');
   head.className = 'tap-title';
-  head.textContent = 'Tap one — each has its own long page';
+  head.textContent = (window.PLF && PLF.t) ? PLF.t('tapOne', 'Tap one — each has its own long page') : 'Tap one — each has its own long page';
   var list = document.createElement('div');
   list.className = 'fulllist';
   var hits = records.filter(spec.match);
@@ -4605,13 +4621,13 @@ function openVideos() {
   var back = document.createElement('button');
   back.type = 'button';
   back.className = 'back';
-  back.textContent = '← Home';
+  back.textContent = (window.PLF && PLF.t) ? PLF.t('backHome', '← Home') : '← Home';
   back.addEventListener('click', function () { showTab('home'); });
   var h2 = document.createElement('h2');
-  h2.textContent = 'Videos';
+  h2.textContent = (window.PLF && PLF.t) ? PLF.t('videos', 'Videos') : 'Videos';
   var p = document.createElement('p');
   p.className = 'intro';
-  p.textContent = 'Facebook links to be added.';
+  p.textContent = (window.PLF && PLF.t) ? PLF.t('videosIntro', 'Facebook links to be added.') : 'Facebook links to be added.';
   videos.appendChild(back);
   videos.appendChild(h2);
   videos.appendChild(p);
@@ -4704,15 +4720,20 @@ function renderCount() {
   countEl.textContent = String(count);
   var rounds = Math.floor(count / 108);
   var inRound = count % 108;
-  statusEl.textContent = inRound + ' of 108 beads' + (rounds > 0 ? ' · ' + rounds + ' full round' + (rounds > 1 ? 's' : '') + ' completed' : '');
-  totalEl.textContent = savedTotal() > 0 ? 'Saved total in this browser: ' + savedTotal().toLocaleString() : '';
+  if (window.PLF && PLF.lang !== 'en' && PLF.ui) {
+    statusEl.textContent = inRound + PLF.ui.beads + (rounds > 0 ? PLF.ui.rounds + rounds + PLF.ui.roundWord : '');
+    totalEl.textContent = savedTotal() > 0 ? PLF.ui.savedTotal + savedTotal().toLocaleString() : '';
+  } else {
+    statusEl.textContent = inRound + ' of 108 beads' + (rounds > 0 ? ' · ' + rounds + ' full round' + (rounds > 1 ? 's' : '') + ' completed' : '');
+    totalEl.textContent = savedTotal() > 0 ? 'Saved total in this browser: ' + savedTotal().toLocaleString() : '';
+  }
 }
 document.getElementById('nianfo-btn').addEventListener('click', function () { count++; renderCount(); });
 document.getElementById('nianfo-reset').addEventListener('click', function () { count = 0; renderCount(); });
 document.getElementById('nianfo-save').addEventListener('click', function () {
   if (count === 0) return;
   try { localStorage.setItem('nianfo-total', String(savedTotal() + count)); } catch (e) {}
-  statusEl.textContent = 'Saved and dedicated. Namo Amitabha Buddha.';
+  statusEl.textContent = (window.PLF && PLF.t) ? PLF.t('savedDedicated', 'Saved and dedicated. Namo Amitabha Buddha.') : 'Saved and dedicated. Namo Amitabha Buddha.';
   count = 0;
   renderCount();
 });
@@ -4721,7 +4742,7 @@ renderCount();
 var input = document.getElementById('search');
 var countOut = document.getElementById('search-count');
 var results = document.getElementById('search-results');
-countOut.textContent = records.length + ' pages — type to search';
+countOut.textContent = records.length + ((window.PLF && PLF.t) ? PLF.t('searchIdle', ' pages — type to search') : ' pages — type to search');
 function snippet(text, q) {
   var hay = text.toLowerCase();
   var i = hay.indexOf(q);
@@ -4734,7 +4755,7 @@ input.addEventListener('input', function () {
   var q = input.value.trim().toLowerCase();
   results.innerHTML = '';
   if (!q) {
-    countOut.textContent = records.length + ' pages — type to search';
+    countOut.textContent = records.length + ((window.PLF && PLF.t) ? PLF.t('searchIdle', ' pages — type to search') : ' pages — type to search');
     results.hidden = true;
     return;
   }
@@ -4742,7 +4763,7 @@ input.addEventListener('input', function () {
   for (var i = 0; i < records.length; i++) {
     if (records[i].text.toLowerCase().indexOf(q) !== -1) hits.push(records[i]);
   }
-  countOut.textContent = hits.length + ' of ' + records.length + ' pages match';
+  countOut.textContent = hits.length + ' / ' + records.length + ((window.PLF && PLF.t) ? PLF.t('searchMatch', ' pages match') : ' pages match');
   results.hidden = false;
   var limit = Math.min(hits.length, 60);
   for (var j = 0; j < limit; j++) {
@@ -4768,7 +4789,7 @@ input.addEventListener('input', function () {
   if (hits.length > limit) {
     var more = document.createElement('p');
     more.className = 'more';
-    more.textContent = 'Showing ' + limit + ' of ' + hits.length + ' matches. Keep typing to narrow.';
+    more.textContent = ((window.PLF && PLF.ui) ? (PLF.ui.searchMore + limit + PLF.ui.searchMore2 + hits.length + PLF.ui.searchMore3) : ('Showing ' + limit + ' of ' + hits.length + ' matches. Keep typing to narrow.'));
     results.appendChild(more);
   }
 });
@@ -4982,10 +5003,16 @@ function paintDays() {
     if (on) n += 1;
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     btn.classList.toggle('on', on);
-    btn.textContent = on ? ('Day ' + d + ' marked — tap to clear') : ('Mark day ' + d);
+    if (window.PLF && PLF.lang === 'zh') btn.textContent = on ? ('第 ' + d + ' 天已标记——再点可清除') : ('标记第 ' + d + ' 天');
+    else if (window.PLF && PLF.lang === 'ja') btn.textContent = on ? ('第' + d + '日を記録済み — タップで解除') : ('第' + d + '日を記録');
+    else btn.textContent = on ? ('Day ' + d + ' marked — tap to clear') : ('Mark day ' + d);
   });
   var prog = document.getElementById('day-progress');
-  if (prog) prog.textContent = n + ' of 7 days marked. A mark stays on this device. Tap a marked day to clear it.';
+  if (prog) {
+    if (window.PLF && PLF.lang === 'zh') prog.textContent = n + ' 天已标记，共 7 天。标记保存在这台设备上。再点已标记的日子即可清除。';
+    else if (window.PLF && PLF.lang === 'ja') prog.textContent = n + ' / 7 日を記録。記録はこの端末に残ります。';
+    else prog.textContent = n + ' of 7 days marked. A mark stays on this device. Tap a marked day to clear it.';
+  }
 }
 document.querySelectorAll('.daycheck').forEach(function (btn) {
   btn.addEventListener('click', function () {
@@ -5050,7 +5077,7 @@ function paintFind() {
       btn.className = 'result';
       var sec = document.createElement('span');
       sec.className = 'sec';
-      sec.textContent = rec.sectionOnly ? 'Section' : tabLabel(rec.section);
+      sec.textContent = rec.sectionOnly ? ((window.PLF && PLF.t) ? PLF.t('sectionWord', 'Section') : 'Section') : tabLabel(rec.section);
       var strong = document.createElement('strong');
       strong.textContent = rec.title;
       var sn = document.createElement('span');
@@ -5072,12 +5099,12 @@ function paintFind() {
   if (!hits.length) {
     var empty = document.createElement('p');
     empty.className = 'more';
-    empty.textContent = 'No page has those words.';
+    empty.textContent = (window.PLF && PLF.t) ? PLF.t('searchNone', 'No page has those words.') : 'No page has those words.';
     findPanel.appendChild(empty);
   } else if (hits.length > limit) {
     var more = document.createElement('p');
     more.className = 'more';
-    more.textContent = 'Showing ' + limit + ' of ' + hits.length + '. Keep typing to narrow.';
+    more.textContent = ((window.PLF && PLF.ui) ? (PLF.ui.searchMore + limit + PLF.ui.searchMore2 + hits.length + PLF.ui.searchMore3) : ('Showing ' + limit + ' of ' + hits.length + '. Keep typing to narrow.'));
     findPanel.appendChild(more);
   }
 }
@@ -5123,14 +5150,14 @@ function paintReader() {
   var toggle = document.getElementById('bm-toggle');
   var total = savedTotal();
   if (countEl) {
-    countEl.textContent = (total > 0 ? ('Saved recitations: ' + total.toLocaleString() + ' · ') : '') + 'Reciting the Buddha’s name is nianfo.';
+    countEl.textContent = (total > 0 ? (((window.PLF && PLF.t) ? PLF.t('savedRecite', 'Saved recitations: ') : 'Saved recitations: ') + total.toLocaleString() + ' · ') : '') + ((window.PLF && PLF.t) ? PLF.t('nianfoShort', 'Reciting the Buddha’s name is nianfo.') : 'Reciting the Buddha’s name is nianfo.');
   }
   if (toggle) {
     var here = currentPlace();
     var marks = loadMarks();
     var on = here && marks.some(function (m) { return samePlace(m, here); });
     toggle.classList.toggle('on', !!on);
-    toggle.textContent = on ? 'Bookmarked' : 'Bookmark';
+    toggle.textContent = on ? ((window.PLF && PLF.t) ? PLF.t('bookmarked', 'Bookmarked') : 'Bookmarked') : ((window.PLF && PLF.t) ? PLF.t('bookmark', 'Bookmark') : 'Bookmark');
   }
 }
 window.paintReader = paintReader;
@@ -5145,7 +5172,7 @@ function paintSaved() {
   if (!marks.length) {
     var p = document.createElement('p');
     p.className = 'more';
-    p.textContent = 'No bookmarks yet. Open a section and tap Bookmark. They stay on this phone.';
+    p.textContent = (window.PLF && PLF.t) ? PLF.t('noBookmarks', 'No bookmarks yet. Open a section and tap Bookmark. They stay on this phone.') : 'No bookmarks yet. Open a section and tap Bookmark. They stay on this phone.';
     bmPanel.appendChild(p);
     return;
   }
@@ -5159,7 +5186,7 @@ function paintSaved() {
     strong.textContent = m.title || m.id;
     var sn = document.createElement('span');
     sn.className = 'snip';
-    sn.textContent = m.article ? 'Saved page in this section' : 'Saved section';
+    sn.textContent = m.article ? ((window.PLF && PLF.t) ? PLF.t('savedPage', 'Saved page in this section') : 'Saved page in this section') : ((window.PLF && PLF.t) ? PLF.t('savedSection', 'Saved section') : 'Saved section');
     btn.appendChild(strong);
     btn.appendChild(sn);
     btn.addEventListener('click', function () {
@@ -5169,7 +5196,7 @@ function paintSaved() {
     var rm = document.createElement('button');
     rm.type = 'button';
     rm.className = 'result';
-    rm.textContent = 'Remove';
+    rm.textContent = (window.PLF && PLF.t) ? PLF.t('remove', 'Remove') : 'Remove';
     rm.addEventListener('click', function () {
       var next = loadMarks().filter(function (_, i) { return i !== idx; });
       saveMarks(next);
@@ -5270,14 +5297,16 @@ function openLibFile(sectionId, file) {
     read.appendChild(card);
   }).catch(function () {
     read.hidden = false;
-    read.textContent = 'This chapter did not open. Try again.';
+    read.textContent = (window.PLF && PLF.t) ? PLF.t('libFail', 'This chapter did not open. Try again.') : 'This chapter did not open. Try again.';
   });
 }
+window.PLF = window.PLF || {};
+window.PLF.openLib = openLibFile;
 document.querySelectorAll('.library-sec').forEach(function (sec) {
-  sec.querySelectorAll('.lib-ch').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      openLibFile(sec.id, btn.getAttribute('data-file'));
-    });
+  sec.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.lib-ch') : null;
+    if (!btn || !sec.contains(btn)) return;
+    openLibFile(sec.id, btn.getAttribute('data-file'));
   });
   var closer = sec.querySelector('.lib-close');
   if (closer) closer.addEventListener('click', function () {
@@ -5293,7 +5322,8 @@ var libWait = null;
 function loadCatalog() {
   if (LIB) return Promise.resolve(LIB);
   if (!libWait) {
-    libWait = fetch('./library/catalog.json').then(function (r) { return r.json(); }).then(function (data) {
+    var catUrl = (window.PLF && PLF.lang === 'zh') ? './library-zh/catalog.json' : './library/catalog.json';
+    libWait = fetch(catUrl).then(function (r) { return r.json(); }).then(function (data) {
       LIB = data.chapters || [];
       return LIB;
     });
@@ -5310,7 +5340,7 @@ function libHits(q) {
 }
 function addLibButtons(panel, hits, q, limit) {
     var empty = panel.querySelector('.more');
-    if (empty && hits.length && /No page/.test(empty.textContent)) empty.remove();
+    if (empty && hits.length && (/No page/.test(empty.textContent) || /没有页面/.test(empty.textContent) || /その言葉/.test(empty.textContent))) empty.remove();
   var n = Math.min(hits.length, limit);
   for (var j = 0; j < n; j++) {
     (function (ch) {
@@ -5363,7 +5393,7 @@ function paintLibraryHome() {
     var hits = libHits(q);
     resultsBox.hidden = false;
     addLibButtons(resultsBox, hits, q, 20);
-    if (countOut) countOut.textContent = resultsBox.querySelectorAll('.result').length + ' pages match, including the library';
+    if (countOut) countOut.textContent = resultsBox.querySelectorAll('.result').length + ((window.PLF && PLF.t) ? PLF.t('searchMatchLib', ' pages match, including the library') : ' pages match, including the library');
   });
 }
 if (findInput) findInput.addEventListener('input', paintLibraryFind);
