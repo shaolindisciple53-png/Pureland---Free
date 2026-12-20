@@ -56,7 +56,8 @@ main{width:100%;max-width:100%;min-width:0}
 #home .scripts{color:var(--gold-soft);font-size:1.05rem;margin:.2rem 0}
 #home .lede{max-width:40rem;margin:.7rem auto 0;color:var(--gold-soft)}
 #home>.brand{display:none}
-.hero-img{display:block;max-width:42rem;width:100%;height:auto;margin:1.2rem auto 0;border-radius:1rem;border:1px solid rgba(232,193,90,.5);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.hero-picture{display:block;max-width:42rem;width:100%;margin:1.2rem auto 0}
+.hero-img{display:block;max-width:100%;width:100%;height:auto;aspect-ratio:2/1;object-fit:contain;object-position:center;margin:0;border-radius:1rem;border:1px solid rgba(232,193,90,.5);box-shadow:0 8px 30px rgba(0,0,0,.35);background:#17140e}
 .intro-frame{position:relative;width:100%;max-width:100%;margin:1.1rem auto 0;border-radius:1rem;border:1px solid #c79a2e;background:#17140e;overflow:hidden;box-sizing:border-box;box-shadow:0 8px 30px rgba(0,0,0,.35)}
 .intro-frame video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1296/640;background:#17140e;vertical-align:middle}
 .intro-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;max-width:calc(100% - 1.4rem);border:0;border-radius:999px;background:#c79a2e;color:#1a1408;font-weight:bold;padding:.72rem 1.15rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);line-height:1.3;white-space:normal}
@@ -236,6 +237,21 @@ body.sheet-print #sheets h3{break-after:avoid}
 
 </style>
 <link rel="icon" href="./favicon.ico">
+<meta property="og:title" content="Pure Land Free — Buddhist Teachings · Namo Amitabha Buddha">
+<meta property="og:description" content="Reciting the Buddha's name — called Nianfo 念佛 — is how ordinary people rely on Amitabha Buddha's vow to be born in his Pure Land. Free for everyone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shaolindisciple53-png.github.io/Pureland---Free/">
+<meta property="og:image" content="https://shaolindisciple53-png.github.io/Pureland---Free/og-image.jpg">
+<meta property="og:image:secure_url" content="https://shaolindisciple53-png.github.io/Pureland---Free/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Golden Amitabha Buddha holding a lotus flower">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pure Land Free — Buddhist Teachings · Namo Amitabha Buddha">
+<meta name="twitter:description" content="Reciting the Buddha's name — called Nianfo 念佛 — is how ordinary people rely on Amitabha Buddha's vow to be born in his Pure Land. Free for everyone.">
+<meta name="twitter:image" content="https://shaolindisciple53-png.github.io/Pureland---Free/og-image.jpg">
+<meta name="twitter:image:alt" content="Golden Amitabha Buddha holding a lotus flower">
 <script data-goatcounter="https://oskarmalisz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 (function () {
@@ -276,12 +292,7 @@ body.sheet-print #sheets h3{break-after:avoid}
 })();
 </script>
 </head>
-<meta property="og:image" content="./__cursor/preview.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Grok Build">
-<meta name="twitter:card" content="summary_large_image"><body>
+<body>
 <header class="topbar">
 <div class="brandrow">
 <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="#e8c15a" d="M16 4c.7 3 .5 5.2 0 7.4-.5-2.2-.7-4.4 0-7.4z"/><path fill="#e8c15a" d="M16 26c-5-1.1-8.2-4.7-7.4-8.7 2.9 1.1 5.6 4.2 7.4 8.7z"/><path fill="#e8c15a" d="M16 26c5-1.1 8.2-4.7 7.4-8.7-2.9 1.1-5.6 4.2-7.4 8.7z"/><path fill="#e8c15a" d="M16 23.6c-7.2.2-10.2-3.2-9.3-6.9 3.6.5 6.9 3.1 9.3 6.9z"/><path fill="#e8c15a" d="M16 23.6c7.2.2 10.2-3.2 9.3-6.9-3.6.5-6.9 3.1-9.3 6.9z"/><path fill="#e8c15a" d="M16 20.4c-4.4-2.9-5.8-6.3-4.5-8.7 2.4.2 4 2.9 4.5 8.7z"/><path fill="#e8c15a" d="M16 20.4c4.4-2.9 5.8-6.3 4.5-8.7-2.4.2-4 2.9-4.5 8.7z"/><circle cx="16" cy="12.4" r="1.6" fill="#f3e2ae"/></svg>
@@ -325,7 +336,10 @@ body.sheet-print #sheets h3{break-after:avoid}
 <video id="site-intro" src="./site-intro.mp4" poster="./site-intro-poster.jpg" playsinline preload="metadata" controls></video>
 <button type="button" class="intro-play" id="intro-play">Play Welcome Intro</button>
 </div>
-<img src="homepage-hero.jpg" alt="Amitabha Buddha" class="hero-img">
+<picture class="hero-picture">
+<source srcset="./homepage-hero.webp" type="image/webp">
+<img src="./homepage-hero.jpg" alt="Golden Amitabha Buddha holding a lotus flower" class="hero-img" width="2240" height="1120" decoding="async">
+</picture>
 <div class="catpanel" aria-label="All categories">
 <h2>All categories</h2>
 <p class="intro">Every category, old and new — tap one to open it.</p>
