@@ -154,7 +154,7 @@
       btn.type = "button";
       btn.className = "lib-ch";
       btn.setAttribute("data-file", ch.file);
-      btn.textContent = (i + 1) + ". " + ch.title;
+      btn.textContent = /^\d+\.\s/.test(ch.title) ? ch.title : ((i + 1) + ". " + ch.title);
       btn.addEventListener("click", function () {
         if (window.PLF && window.PLF.openLib) window.PLF.openLib(sec.id, ch.file);
       });
