@@ -4179,6 +4179,7 @@ Surāmerayamajjapamādaṭṭhānā veramaṇī-sikkhāpadaṃ samādiyāmi.</p>
 </footer>
 <script src="./i18n/ui.js"></script>
 <script src="./i18n/zh-content.js"></script>
+<script src="./i18n/zh-content-r2.js"></script>
 <script src="./i18n/boot.js"></script>
 <script>
 (function () {
@@ -5388,11 +5389,24 @@ var libWait = null;
 function loadCatalog() {
   if (LIB) return Promise.resolve(LIB);
   if (!libWait) {
-    var catUrl = (window.PLF && PLF.lang === 'zh') ? './library-zh/catalog.json' : './library/catalog.json';
-    libWait = fetch(catUrl).then(function (r) { return r.json(); }).then(function (data) {
-      LIB = data.chapters || [];
-      return LIB;
-    });
+    if (window.PLF && PLF.lang === 'zh') {
+      libWait = Promise.all([
+        fetch('./library-zh/catalog.json').then(function (r) { return r.json(); }),
+        fetch('./library/catalog.json').then(function (r) { return r.json(); })
+      ]).then(function (pair) {
+        var zh = (pair[0] && pair[0].chapters) || [];
+        var en = (pair[1] && pair[1].chapters) || [];
+        var zhVols = {};
+        zh.forEach(function (ch) { zhVols[ch.vol] = true; });
+        LIB = zh.concat(en.filter(function (ch) { return !zhVols[ch.vol]; }));
+        return LIB;
+      });
+    } else {
+      libWait = fetch('./library/catalog.json').then(function (r) { return r.json(); }).then(function (data) {
+        LIB = data.chapters || [];
+        return LIB;
+      });
+    }
   }
   return libWait;
 }

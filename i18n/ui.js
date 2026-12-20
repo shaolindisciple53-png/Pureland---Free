@@ -108,7 +108,8 @@ window.PLF_UI = {
       medicinefull: ["药师经", "十二大愿全文"],
       jatakavolume: ["本生经卷", "考威尔本中的故事"],
       pastbuddhas: ["诸佛与菩萨", "过去佛、阿閦佛、药师佛、弥勒"],
-      teachers: ["弟子、教师与祖师", "55 位教师 · 9 位净土祖师"],
+      teachers: ["弟子、教师与祖师", "56 位教师 · 14 位净土祖师"],
+      chinkung: ["净空法师", "净空 · 佛教是教育 · 念佛"],
       powers: ["天神、神通与事迹", "139 页"],
       cosmology: ["宇宙论", "须弥山、洲、海、日月"],
       billionworlds: ["十亿世界", "一世界、千、百万、十亿"],
@@ -207,7 +208,8 @@ window.PLF_UI = {
       patriarchletters: "法然与亲鸾",
       bodhidharma: "菩提达摩",
       medicinefull: "药师经",
-      jatakavolume: "本生经卷"
+      jatakavolume: "本生经卷",
+      chinkung: "净空法师"
     },
     hubs: {
       amitabha: ["阿弥陀佛", "无量光佛——总页"],
@@ -218,9 +220,10 @@ window.PLF_UI = {
       dhammapada423: ["法句经全本", "全部 423 偈，分 26 章。本卷全文中文翻译正在进行中。"],
       atthakaparayana: ["义品与彼岸道品", "经集古偈。本卷全文中文翻译正在进行中。"],
       purelandsutras: ["净土三经", "无量寿经依康僧铠译，阿弥陀经依鸠摩罗什译，观无量寿经依畺良耶舍译。原文在前，讲解（非原文）在后。念佛就是称念佛号。"],
-      patriarchletters: ["法然、亲鸾、善导与印光", "本卷全文中文翻译正在进行中。善导、印光原文多为汉文，下轮将直接采用汉文原文。"],
-      bodhidharma: ["菩提达摩与少林", "本卷全文中文翻译正在进行中。"],
-      medicinefull: ["药师经全文", "本卷全文中文翻译正在进行中。"],
+      patriarchletters: ["法然、亲鸾、善导与印光", "原文在前，讲解（非原文）在后。善导、印光用汉文原文。念佛就是称念佛号。"],
+      bodhidharma: ["菩提达摩与少林", "二入四行论原文在前，讲解（非原文）在后。少林武僧争议另章标明。"],
+      medicinefull: ["药师经全文", "唐玄奘译《药师琉璃光如来本愿功德经》。原文在前，讲解（非原文）在后。"],
+      chinkung: ["净空法师", "净空法师生平与教法。经典原文在前，法师开示标明为开示，讲解（非原文）在后。念佛就是称念佛号。"],
       jatakavolume: ["本生经卷", "本卷全文中文翻译正在进行中。"]
     }
   },
@@ -332,6 +335,7 @@ window.PLF_UI = {
       jatakavolume: ["本生譚", "物語"],
       pastbuddhas: ["諸仏と菩薩", "過去仏"],
       teachers: ["弟子と師", "教師と祖師"],
+      chinkung: ["浄空法師", "仏教は教育 · 念仏"],
       powers: ["神通と出来事", "139ページ"],
       cosmology: ["宇宙論", "須弥山"],
       billionworlds: ["十億世界", "世界の広がり"],
@@ -430,7 +434,8 @@ window.PLF_UI = {
       patriarchletters: "法然と親鸞",
       bodhidharma: "達磨",
       medicinefull: "薬師経",
-      jatakavolume: "本生譚"
+      jatakavolume: "本生譚",
+      chinkung: "浄空法師"
     },
     hubs: {
       amitabha: ["阿弥陀仏", "無量光仏 — まとめ"],
