@@ -291,6 +291,66 @@ body.sheet-print #sheets h3{break-after:avoid}
   else window.addEventListener('load', enableTracking);
 })();
 </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QDEMY09EGT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QDEMY09EGT');
+</script>
+<script>
+(function () {
+  var lastPath = location.pathname + location.hash;
+  var trackReady = false;
+  function currentPath() {
+    return location.pathname + location.hash;
+  }
+  function trackGaView() {
+    var path = currentPath();
+    if (!trackReady) {
+      lastPath = path;
+      return;
+    }
+    if (path === lastPath) return;
+    lastPath = path;
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'page_view', {
+          page_title: document.title,
+          page_location: location.href,
+          page_path: path
+        });
+      }
+    } catch (e) {}
+  }
+  window.addEventListener('hashchange', trackGaView);
+  if (window.history) {
+    if (typeof history.replaceState === 'function') {
+      var replaceState = history.replaceState;
+      history.replaceState = function () {
+        var result = replaceState.apply(this, arguments);
+        trackGaView();
+        return result;
+      };
+    }
+    if (typeof history.pushState === 'function') {
+      var pushState = history.pushState;
+      history.pushState = function () {
+        var result = pushState.apply(this, arguments);
+        trackGaView();
+        return result;
+      };
+    }
+  }
+  function enableTracking() {
+    lastPath = currentPath();
+    trackReady = true;
+  }
+  if (document.readyState === 'complete') enableTracking();
+  else window.addEventListener('load', enableTracking);
+})();
+</script>
 </head>
 <body>
 <header class="topbar">
