@@ -110,6 +110,14 @@
     var reset = document.getElementById("nianfo-reset");
     if (save) save.textContent = ui.saveDedicate;
     if (reset) reset.textContent = ui.reset;
+    var vrT = document.getElementById("vr-title");
+    var vrX = document.getElementById("vr-text");
+    var vrN = document.getElementById("vr-note");
+    var vrL = document.getElementById("vr-link");
+    if (vrT && ui.vrTitle) vrT.textContent = ui.vrTitle;
+    if (vrX && ui.vrText) vrX.textContent = ui.vrText;
+    if (vrN && ui.vrNote) vrN.textContent = ui.vrNote;
+    if (vrL && ui.vrLink) vrL.textContent = ui.vrLink;
     var search = document.getElementById("search");
     if (search) search.placeholder = ui.searchHome;
     var find = document.getElementById("find");
