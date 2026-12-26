@@ -372,12 +372,12 @@ body.sheet-print #sheets h3{break-after:avoid}
 </div>
 </div>
 <div class="langrow">
-<div class="langswitch" id="site-lang" role="group" aria-label="English | 中文 | 日本語">
+<div class="langswitch" id="site-lang" role="group" aria-label="English | 中文">
 <button type="button" data-lang="en" aria-pressed="true">English</button>
 <span class="sep" aria-hidden="true">|</span>
 <button type="button" data-lang="zh" aria-pressed="false">中文</button>
 <span class="sep" aria-hidden="true">|</span>
-<button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+<button type="button" data-lang="ja" aria-pressed="false" hidden style="display:none">日本語</button>
 </div>
 <select id="header-lang" class="visually-hidden" aria-label="Language" hidden></select>
 </div>
@@ -457,7 +457,7 @@ body.sheet-print #sheets h3{break-after:avoid}
 <button type="button" class="cat" data-go="atthakaparayana"><strong>Aṭṭhaka &amp; Pārāyana</strong><span>The old poems of the Sutta Nipāta</span></button>
 <button type="button" class="cat" data-go="allstories"><strong>Stories</strong><span>122 story cards + all 547 Jataka tales</span></button>
 <button type="button" class="cat" data-go="hub:jataka"><strong>Jataka Stories</strong><span>The Buddha’s past lives — hub page</span></button>
-<button type="button" class="cat" data-go="jatakavolume"><strong>Jātaka — All 547 Tales</strong><span>547 birth stories · EN + 中文 · Cowell selection inside</span></button>
+<button type="button" class="cat" data-go="jatakavolume"><strong>Jātaka — All 547 Tales</strong><span>547 birth stories · EN + 中文</span></button>
 <button type="button" class="cat" data-go="beginners"><strong>Beginners</strong><span>9 pages + 7-day plan</span></button>
 <button type="button" class="cat" data-go="sevenday"><strong>7-Day Path</strong><span>One short reading a day, with a check-off</span></button>
 <button type="button" class="cat" data-go="sheets"><strong>Chant Sheets</strong><span>Refuge, nianfo, Heart Sutra, Mettā, the path</span></button>
@@ -4193,40 +4193,14 @@ Surāmerayamajjapamādaṭṭhānā veramaṇī-sikkhāpadaṃ samādiyāmi.</p>
 <button type="button" class="lib-ch" data-file="./library/medicinefull/04-med-close.json">4. Medicine Buddha — the twelve yakṣa generals and the name of the sutra</button></div>
 <button type="button" class="back lib-close" hidden>Close this chapter</button>
 <div class="lib-read"></div></section>
-<section id="jatakavolume" class="library-sec"><h2>Jātaka — All 547 Tales</h2><p class="intro">Cowell selection: past-life stories from Cowell’s public-domain Jātaka — the full 547 tales are in the Jataka index below, including the long court tales and the shorter fables readers actually retell. Original first. NOT original explanation after. One story at a time, so a phone can open them.</p>
-<div class="crosslinks"><div class="pills"><button type="button" class="pill" data-go="hub:jataka">Shorter Jātaka pages already on the site</button></div></div>
-<div id="jataka-index-547"><h3>Jataka — All 547 Tales / 本生故事全547则</h3><p>55 volumes. Click a volume to see its tales, then click a tale to read it. Each tale ends with commentary explaining what is being taught, clearly separated from the story. / 共55卷。点一卷看本卷故事，再点故事阅读。每则故事末尾有讲解，说明本则所教，与故事本身分开。From Apannaka (Jataka 1) to Vessantara (Jataka 547 · 须大拏太子)。</p><div id="jataka-vols"><p>Loading 55 volumes… / 正在载入55卷…</p></div></div><h3>Cowell selection / 考威尔选本</h3>
+<section class="section" id="jatakavolume">
+<h2>Jātaka — All 547 Tales</h2>
+<p class="intro">55 volumes, 547 tales. Click a volume to see its tales, then click a tale to read it; each tale ends with its commentary.</p>
+<div id="jataka-index-547"><div id="jataka-vols"><p>Loading 55 volumes… / 正在载入55卷…</p></div></div><h3>考威尔选本</h3>
 <script>
-(function(){var zh=new URLSearchParams(location.search).get('lang')==='zh';var done=false;function render(){var sec=document.getElementById('jatakavolume');if(!sec)return;var existing=document.getElementById('jataka-vols');if(!existing||!sec.contains(existing)||!existing.children.length)done=false;if(done)return;if(zh){var hh=sec.querySelector('h2');if(hh)hh.textContent='本生故事全547则'}var box=document.getElementById('jataka-vols');if(!box||!sec.contains(box)){var wrap=document.createElement('div');wrap.id='jataka-index-547';wrap.innerHTML='<h3>Jataka — All 547 Tales / 本生故事全547则</h3><p>55 volumes. Click a volume to see its tales, then click a tale to read it. Each tale ends with commentary explaining what is being taught, clearly separated from the story. / 共55卷。点一卷看本卷故事，再点故事阅读。每则故事末尾有讲解，说明本则所教，与故事本身分开。From Apannaka (Jataka 1) to Vessantara (Jataka 547 · 须大拏太子)。</p><div id="jataka-vols"></div><div class="lib-read" hidden></div><div class="lib-read" hidden></div>';var anchor=sec.querySelector('ol, .lib-list');if(anchor)sec.insertBefore(wrap,anchor);else sec.appendChild(wrap);box=wrap.querySelector('#jataka-vols')}if(box.querySelector('.jataka-vol')){done=true;return}(function(){var ctl=window.AbortController?new AbortController():null;var timer=ctl?setTimeout(function(){ctl.abort();},15000):0;return fetch((zh?'embed-manifest-zh.json':'embed-manifest.json')+'?v=20261226',{signal:ctl?ctl.signal:undefined}).then(function(m){clearTimeout(timer);return m;},function(e){clearTimeout(timer);throw e;});})().then(function(r){return r.json()}).then(function(m){box=document.getElementById('jataka-vols');if(!box||box.querySelector('.jataka-vol'))return;box.innerHTML='';for(var i=1;i<=55;i++){(function(i){var vol='jataka'+String(i).padStart(2,'0');var chs=(m.vols&&m.vols[vol])||[];var d=document.createElement('details');d.className='jataka-vol';var sm=document.createElement('summary');sm.textContent=zh?('第'+i+'卷 · '+vol+'（'+chs.length+'则）'):('Volume '+i+' · '+vol+' ('+chs.length+' chapters)');d.appendChild(sm);var list=document.createElement('div');list.className='jataka-tale-list';list.style.display='grid';list.style.gap='6px';list.style.margin='8px 0';chs.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='lib-ch';b.setAttribute('data-file',c.file);b.textContent=c.title;list.appendChild(b)});d.appendChild(list);box.appendChild(d)})(i)}done=true;box.addEventListener('click',function(e){var btn=e.target.closest('.lib-ch');if(btn&&zh&&window.PLF&&window.PLF.openLib)window.PLF.openLib('jatakavolume',btn.getAttribute('data-file'));if(btn)setTimeout(function(){var r=document.querySelector('#jatakavolume .lib-read');if(r)r.scrollIntoView({behavior:'smooth',block:'start'})},350)})}).catch(function(){done=true;var b=document.getElementById('jataka-vols');if(b&&!b.querySelector('.jataka-vol'))b.innerHTML='<p role=alert>'+(zh?'無法載入 55 卷，請重新載入頁面。':'Could not load the 55 volumes. Please reload the page.')+'</p>';})}
+(function(){var zh=new URLSearchParams(location.search).get('lang')==='zh';var done=false;function render(){var sec=document.getElementById('jatakavolume');if(!sec)return;var existing=document.getElementById('jataka-vols');if(!existing||!sec.contains(existing)||!existing.children.length)done=false;if(done)return;if(zh){var hh=sec.querySelector('h2');if(hh)hh.textContent='本生故事全547则'}var box=document.getElementById('jataka-vols');if(!box||!sec.contains(box)){var wrap=document.createElement('div');wrap.id='jataka-index-547';wrap.innerHTML='<h3>本生故事全547则</h3><p>共55卷。点一卷看本卷故事，再点一则阅读。每则末尾有讲解，说明所教之义，与故事本身清楚分开。从第1则《无罪本生》到第547则《须大拏本生》。英译源自科威尔（Cowell）公共领域译本。</p>'<div id="jataka-vols"></div><div class="lib-read" hidden></div><div class="lib-read" hidden></div>';var anchor=sec.querySelector('ol, .lib-list');if(anchor)sec.insertBefore(wrap,anchor);else sec.appendChild(wrap);box=wrap.querySelector('#jataka-vols')}if(box.querySelector('.jataka-vol')){done=true;return}(function(){var ctl=window.AbortController?new AbortController():null;var timer=ctl?setTimeout(function(){ctl.abort();},15000):0;return fetch((zh?'embed-manifest-zh.json':'embed-manifest.json')+'?v=20261226',{signal:ctl?ctl.signal:undefined}).then(function(m){clearTimeout(timer);return m;},function(e){clearTimeout(timer);throw e;});})().then(function(r){return r.json()}).then(function(m){box=document.getElementById('jataka-vols');if(!box||box.querySelector('.jataka-vol'))return;box.innerHTML='';for(var i=1;i<=55;i++){(function(i){var vol='jataka'+String(i).padStart(2,'0');var chs=(m.vols&&m.vols[vol])||[];var d=document.createElement('details');d.className='jataka-vol';var sm=document.createElement('summary');sm.textContent=zh?'第'+i+'卷（'+chs.length+'则）':('Volume '+i+' · '+vol+' ('+chs.length+' chapters)');d.appendChild(sm);var list=document.createElement('div');list.className='jataka-tale-list';list.style.display='grid';list.style.gap='6px';list.style.margin='8px 0';chs.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='lib-ch';b.setAttribute('data-file',c.file);b.textContent=c.title;list.appendChild(b)});d.appendChild(list);box.appendChild(d)})(i)}done=true;box.addEventListener('click',function(e){var btn=e.target.closest('.lib-ch');if(btn&&zh&&window.PLF&&window.PLF.openLib)window.PLF.openLib('jatakavolume',btn.getAttribute('data-file'));if(btn)setTimeout(function(){var r=document.querySelector('#jatakavolume .lib-read');if(r)r.scrollIntoView({behavior:'smooth',block:'start'})},350)})}).catch(function(){done=true;var b=document.getElementById('jataka-vols');if(b&&!b.querySelector('.jataka-vol'))b.innerHTML='<p role=alert>'+(zh?'無法載入 55 卷，請重新載入頁面。':'Could not load the 55 volumes. Please reload the page.')+'</p>';})}
 render();document.addEventListener('DOMContentLoaded',render);setTimeout(render,600);setTimeout(render,1800)})();
 </script>
-<div class="lib-list"><button type="button" class="lib-ch" data-file="./library/jatakavolume/01-jataka-1.json">1. Jātaka 1. APAN NAKA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/02-jataka-2.json">2. Jātaka 2. VANNUPATHA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/03-jataka-3.json">3. Jātaka 3. SERIVANIJA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/04-jataka-6.json">4. Jātaka 6. DEVADHAMMA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/05-jataka-12.json">5. Jātaka 12. NIGRODHAMIGA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/06-jataka-15.json">6. Jātaka 15. KHARADIYA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/07-jataka-28.json">7. Jātaka 28. NANDIVISALA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/08-jataka-31.json">8. Jātaka 31. KULAVAKA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/09-jataka-37.json">9. Jātaka 37. TITTIRA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/10-jataka-46.json">10. Jātaka 46. ARAMADUSAKA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/11-jataka-55.json">11. Jātaka 55. PANCAVUDHA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/12-jataka-72.json">12. Jātaka 72. SILAVANAGA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/13-jataka-75.json">13. Jātaka 75. MACCHA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/14-jataka-189.json">14. Jātaka 189. SIHACAMMA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/15-jataka-316.json">15. Jātaka 316. SASA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/16-jataka-407.json">16. Jātaka 407. MAHAKAPI-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/17-jataka-506.json">17. Jātaka 506. CAMPEYYA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/18-jataka-516.json">18. Jātaka 516. MAHAKAPI-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/19-jataka-531.json">19. Jātaka 531. KUSA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/20-jataka-537.json">20. Jātaka 537. MAHA-SUTASOMA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/21-jataka-538.json">21. Jātaka 538. MUGA-PAKKHA JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/22-jataka-539.json">22. Jātaka 539. MAHAJANAKA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/23-jataka-540.json">23. Jātaka 540. SAMA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/24-jataka-543.json">24. Jātaka 543. BHURIDATTA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/25-jataka-544.json">25. Jātaka 544. MAHANARADAKASSAPA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/26-jataka-545.json">26. Jātaka 545. VIDHURAPANDITA-JATAKA</button>
-<button type="button" class="lib-ch" data-file="./library/jatakavolume/27-jataka-546.json">27. Jātaka 546. THE MAHA-UMMAGGA-JATAKA</button></div>
 <button type="button" class="back lib-close" hidden>Close this chapter</button>
 <div class="lib-read"></div></section>
 
@@ -5513,12 +5487,12 @@ function addLibButtons(panel, hits, q, limit) {
       btn.className = 'result';
       var sec = document.createElement('span');
       sec.className = 'sec';
-      sec.textContent = TAB_NAMES[ch.vol] || ch.vol;
+      sec.textContent = TAB_NAMES[ch.vol] || ch.vol; var zhDisp=document.documentElement.lang==='zh-CN'&&!/[\u3400-\u9fff]/.test(ch.title||''); if(zhDisp) sec.textContent=/jataka/.test(ch.vol||'')?'本生故事547':'中文图书馆';
       var strong = document.createElement('strong');
-      strong.textContent = ch.title;
+      strong.textContent = zhDisp?(((ch.title||'').match(/J.taka\s+(\d+)/i)||[])[1]?'本生故事第'+((ch.title||'').match(/J.taka\s+(\d+)/i)[1])+'则':'中文图书馆篇章'):ch.title;
       var sn = document.createElement('span');
       sn.className = 'snip';
-      sn.textContent = snippet(ch.text, q);
+      sn.textContent = zhDisp?'中文版见本站中文页面。':snippet(ch.text, q);
       btn.appendChild(sec);
       btn.appendChild(strong);
       btn.appendChild(sn);
