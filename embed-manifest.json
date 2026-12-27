@@ -11781,6 +11781,48 @@
     "title": "The Inattentive Laymen — Five Men, One Sermon, and the Habits of Five Hundred Lives",
     "file": "./library/dhpcommentary19/18-09-inattentive-laymen.json"
    }
+  ],
+  "dhpcommentary20": [
+   {
+    "title": "The Treasurer Meṇḍaka — Golden Rams, a Famine, and the Faults We Hide",
+    "file": "./library/dhpcommentary20/18-10-treasurer-mendaka.json"
+   },
+   {
+    "title": "The Fault-Finding Monk — Elder Ujjhānasaññī and the Defilements That Grow",
+    "file": "./library/dhpcommentary20/18-11-fault-finding-monk.json"
+   },
+   {
+    "title": "The Wanderer Subhadda — No Track in the Sky, and Three Questions at the Last Hour",
+    "file": "./library/dhpcommentary20/18-12-wanderer-subhadda.json"
+   },
+   {
+    "title": "The Unjust Judges — Bribes in the Hall of Justice, and Who May Be Called Righteous",
+    "file": "./library/dhpcommentary20/19-01-unjust-judges.json"
+   },
+   {
+    "title": "The Band of Six — Much Speaking, Sweepings on Heads, and Who Is Truly Wise",
+    "file": "./library/dhpcommentary20/19-02-band-of-six.json"
+   },
+   {
+    "title": "Elder Ekudāna — One Verse Known by Heart, and Who Truly Bears the Dhamma",
+    "file": "./library/dhpcommentary20/19-03-elder-ekudana.json"
+   },
+   {
+    "title": "Elder Lakuṇḍaka Bhaddiya — Not an Elder by Grey Hair",
+    "file": "./library/dhpcommentary20/19-04-lakundaka-bhaddiya.json"
+   },
+   {
+    "title": "A Company of Bhikkhus — Not Accomplished by Eloquence Alone",
+    "file": "./library/dhpcommentary20/19-05-accomplished-gentleman.json"
+   },
+   {
+    "title": "Hatthaka — The Monk Who Won Debates He Had Lost, and Why a Shaven Head Is Not Enough",
+    "file": "./library/dhpcommentary20/19-06-hatthaka.json"
+   },
+   {
+    "title": "What Is It That Makes the Monk? — The Brahmin Who Asked for a Name, and the Life Behind the Name",
+    "file": "./library/dhpcommentary20/19-07-what-makes-the-monk.json"
+   }
   ]
  }
 }

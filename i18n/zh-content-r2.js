@@ -9,7 +9,8 @@ window.PLF_ZH_LIB_VOLS = {
   dhammapada423: true,
   dhpcommentary01: true, dhpcommentary02: true, dhpcommentary03: true, dhpcommentary04: true, dhpcommentary05: true, dhpcommentary06: true, dhpcommentary07: true, dhpcommentary08: true, dhpcommentary09: true, dhpcommentary10: true, dhpcommentary11: true, dhpcommentary12: true, dhpcommentary13: true, dhpcommentary14: true, dhpcommentary15: true, dhpcommentary16: true, dhpcommentary17: true,
   dhpcommentary18: true,
-  dhpcommentary19: true
+  dhpcommentary19: true,
+  dhpcommentary20: true
 };
 
 window.PLF_ZH_SECTIONS.chinkung = `<section id="chinkung" class="library-sec"><h2>净空法师——净空</h2><p class="intro">八章。教法依经典处，原文在前。净空法师公开的中文开示随后列出，标明为开示。讲解（非原文）在后。称念佛号——南无阿弥陀佛——就是念佛。</p>
