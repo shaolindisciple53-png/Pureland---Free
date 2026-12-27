@@ -10399,30 +10399,42 @@
    }
   ],
   "guiyi": [
-   {
-    "file": "./library-zh/guiyi/01-expanded-overview-what-taking-refuge-means.json",
-    "title": "01. 扩展讲解——《皈依三宝》：总览：皈依是什么意思"
-   },
-   {
-    "file": "./library-zh/guiyi/02-expanded-refuge-in-the-buddha.json",
-    "title": "02. 扩展讲解——《皈依三宝》：皈依佛"
-   },
-   {
-    "file": "./library-zh/guiyi/03-expanded-refuge-in-the-dharma.json",
-    "title": "03. 扩展讲解——《皈依三宝》：皈依法"
-   },
-   {
-    "file": "./library-zh/guiyi/04-expanded-refuge-in-the-sangha.json",
-    "title": "04. 扩展讲解——《皈依三宝》：皈依僧"
-   },
-   {
-    "file": "./library-zh/guiyi/05-expanded-lay-refuge-and-five-precepts-in-daily-life.json",
-    "title": "05. 扩展讲解——《皈依三宝》：在家皈依与五戒的日常生活"
-   },
-   {
-    "file": "./library-zh/guiyi/06-expanded-refuge-namo-and-amitabhas-vow.json",
-    "title": "06. 扩展讲解——《皈依三宝》：皈依、南无与阿弥陀佛的愿"
-   }
+   [
+    "01-expanded-overview-what-taking-refuge-means.json",
+    "第一章 · 总览：皈依是什么意思"
+   ],
+   [
+    "02-expanded-refuge-in-the-buddha.json",
+    "第二章 · 皈依佛"
+   ],
+   [
+    "03-expanded-refuge-in-the-dharma.json",
+    "第三章 · 皈依法"
+   ],
+   [
+    "04-expanded-refuge-in-the-sangha.json",
+    "第四章 · 皈依僧"
+   ],
+   [
+    "05-expanded-how-to-take-refuge.json",
+    "第五章 · 如何皈依：正式仪式与在家自皈依"
+   ],
+   [
+    "06-expanded-daily-refuge-practice.json",
+    "第六章 · 日常皈依修持"
+   ],
+   [
+    "07-expanded-refuge-and-the-five-precepts.json",
+    "第七章 · 皈依与五戒"
+   ],
+   [
+    "08-expanded-refuge-and-pure-land-practice.json",
+    "第八章 · 皈依与净土修持"
+   ],
+   [
+    "09-expanded-cultivating-blessings-merit-and-wisdom-through-refuge.json",
+    "第九章 · 通过皈依培植福德、功德与智慧"
+   ]
   ],
   "xiaodao": [
    {

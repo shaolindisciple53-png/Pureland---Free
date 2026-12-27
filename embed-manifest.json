@@ -10507,30 +10507,42 @@
    }
   ],
   "guiyi": [
-   {
-    "file": "./library/guiyi/01-expanded-overview-what-taking-refuge-means.json",
-    "title": "01. Expanded Teachings — Refuge and the Triple Gem 《皈依三宝》: Overview: What Taking Refuge Means"
-   },
-   {
-    "file": "./library/guiyi/02-expanded-refuge-in-the-buddha.json",
-    "title": "02. Expanded Teachings — Refuge and the Triple Gem 《皈依三宝》: Refuge in the Buddha"
-   },
-   {
-    "file": "./library/guiyi/03-expanded-refuge-in-the-dharma.json",
-    "title": "03. Expanded Teachings — Refuge and the Triple Gem 《皈依三宝》: Refuge in the Dharma"
-   },
-   {
-    "file": "./library/guiyi/04-expanded-refuge-in-the-sangha.json",
-    "title": "04. Expanded Teachings — Refuge and the Triple Gem 《皈依三宝》: Refuge in the Sangha"
-   },
-   {
-    "file": "./library/guiyi/05-expanded-lay-refuge-and-five-precepts-in-daily-life.json",
-    "title": "05. Expanded Teachings — Refuge and the Triple Gem 《皈依三宝》: Lay Refuge and the Five Precepts in Daily Life"
-   },
-   {
-    "file": "./library/guiyi/06-expanded-refuge-namo-and-amitabhas-vow.json",
-    "title": "06. Expanded Teachings — Refuge and the Triple Gem 《皈依三宝》: Refuge, Namo and Amitabha's Vow"
-   }
+   [
+    "01-expanded-overview-what-taking-refuge-means.json",
+    "Chapter 1 · Overview: What Taking Refuge Means"
+   ],
+   [
+    "02-expanded-refuge-in-the-buddha.json",
+    "Chapter 2 · Refuge in the Buddha"
+   ],
+   [
+    "03-expanded-refuge-in-the-dharma.json",
+    "Chapter 3 · Refuge in the Dharma"
+   ],
+   [
+    "04-expanded-refuge-in-the-sangha.json",
+    "Chapter 4 · Refuge in the Sangha"
+   ],
+   [
+    "05-expanded-how-to-take-refuge.json",
+    "Chapter 5 · How to Take Refuge: Formal Ceremony and at Home Alone"
+   ],
+   [
+    "06-expanded-daily-refuge-practice.json",
+    "Chapter 6 · Daily Refuge Practice"
+   ],
+   [
+    "07-expanded-refuge-and-the-five-precepts.json",
+    "Chapter 7 · Refuge and the Five Precepts"
+   ],
+   [
+    "08-expanded-refuge-and-pure-land-practice.json",
+    "Chapter 8 · Refuge and Pure Land Practice"
+   ],
+   [
+    "09-expanded-cultivating-blessings-merit-and-wisdom-through-refuge.json",
+    "Chapter 9 · Cultivating Blessings, Merit and Wisdom through Refuge"
+   ]
   ],
   "xiaodao": [
    {
