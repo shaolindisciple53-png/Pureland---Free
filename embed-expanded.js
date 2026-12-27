@@ -37,7 +37,7 @@
   function manifest() {
     if (!manifestP || manifestZH !== ZH) {
       manifestZH = ZH;
-      manifestP = fetch(ZH ? "./embed-manifest-zh.json?v=20261227refuge5" : "./embed-manifest.json?v=20261227seq")
+      manifestP = fetch(ZH ? "./embed-manifest-zh.json?v=20261227refuge6" : "./embed-manifest.json?v=20261227seq")
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     }
     return manifestP;
@@ -528,4 +528,4 @@ function openPanel(panel, vol) {
   setInterval(update, 700);
 })();
 
-(function(){function fix(){var arts=document.querySelectorAll(".embed-seq-chapter");arts.forEach(function(a,i){if(a.dataset.chNav)return;a.dataset.chNav=1;var nav=document.createElement("div");nav.className="embed-chapter-nav";nav.style.cssText="display:flex;justify-content:space-between;gap:12px;margin:24px 0";function btn(label,j){var b=document.createElement("button");b.textContent=label;b.disabled=j<0||j>=arts.length;b.onclick=function(){arts[j].scrollIntoView({behavior:"smooth"});};return b;}nav.appendChild(btn("← Previous chapter",i-1));nav.appendChild(btn("Next chapter →",i+1));a.appendChild(nav);var card=a.closest("article");if(card){var seen=false;Array.prototype.forEach.call(card.children,function(c){if(c.contains(a)||c.querySelector(".embed-seq-chapter,.embed-chapter-list")){seen=true;return;}if(seen&&/bar|nav|btn|button/i.test(c.className||"")==false)c.style.display="none";});}});}setInterval(fix,800);})();
+(function(){function fix(){var arts=document.querySelectorAll(".embed-seq-chapter");arts.forEach(function(a,i){if(a.dataset.chNav)return;a.dataset.chNav=1;var nav=document.createElement("div");nav.className="embed-chapter-nav";nav.style.cssText="display:flex;justify-content:space-between;gap:12px;margin:24px 0";function btn(label,j){var b=document.createElement("button");b.textContent=label;b.disabled=j<0||j>=arts.length;b.onclick=function(){arts[j].scrollIntoView({behavior:"smooth"});};return b;}nav.appendChild(btn("← Previous chapter",i-1));nav.appendChild(btn("Next chapter →",i+1));a.appendChild(nav);var card=a.parentElement?a.parentElement.closest("article"):null;if(card){var seen=false;Array.prototype.forEach.call(card.children,function(c){if(c.contains(a)||c.querySelector(".embed-seq-chapter,.embed-chapter-list")){seen=true;return;}if(seen&&/bar|nav|btn|button/i.test(c.className||"")==false)c.style.display="none";});}});}setInterval(fix,800);})();
