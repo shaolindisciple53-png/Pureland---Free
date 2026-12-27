@@ -372,7 +372,7 @@ function openPanel(panel, vol) {
   function isZh() { return (document.documentElement.lang || "").indexOf("zh") === 0; }
   function prevLabel() { return isZh() ? "‹ 上一篇教法" : "‹ Previous teaching"; }
   function nextLabel() { return isZh() ? "下一篇教法 ›" : "Next teaching ›"; }
-  function genericPrev() { return isZh() ? "‹ 上一篇" : "‹ Previous"; }
+  function genericPrev() { return isZh() ? "‹ 上一篇" : "‹ Prev"; }
   function genericNext() { return isZh() ? "下一篇 ›" : "Next ›"; }
   function expandedLink(art) { var links = art.querySelectorAll(".embed-expanded a, a.embed-expanded"); for (var k = 0; k < links.length; k++) { if (links[k].closest("article") === art) return links[k]; } return null; }
   function detect() {
@@ -464,8 +464,8 @@ function openPanel(panel, vol) {
   var bar = null, btns = {};
   function isZh() { return (document.documentElement.lang || "").indexOf("zh") === 0; }
   function labels() {
-    if (isZh()) return { back: "← 返回", home: "⌂ 首页", menu: "☰ 菜单", top: "↑ 顶部/章节", prev: "‹ 上一篇", next: "下一篇 ›", prevT: "‹ 上一篇教法", nextT: "下一篇教法 ›" };
-    return { back: "← Back", home: "⌂ Home", menu: "☰ Menu", top: "↑ Top / Chapters", prev: "‹ Previous", next: "Next ›", prevT: "‹ Previous teaching", nextT: "Next teaching ›" };
+    if (isZh()) return { back: "← 返回", home: "⌂ 首页", menu: "☰ 菜单", top: "↑ 顶部", prev: "‹ 上一篇", next: "下一篇 ›", prevT: "‹ 上一篇教法", nextT: "下一篇教法 ›" };
+    return { back: "← Back", home: "⌂ Home", menu: "☰ Menu", top: "↑ Top", prev: "‹ Prev", next: "Next ›", prevT: "‹ Previous teaching", nextT: "Next teaching ›" };
   }
   function visibleSection() {
     var secs = document.querySelectorAll("section[id]"); var best = null, bestScore = -1;
