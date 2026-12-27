@@ -364,3 +364,166 @@ function openPanel(panel, vol) {
       .observe(document.documentElement, {childList:true, subtree:true});
   }
 })();
+/* Teachings: Previous/Next teaching, article-to-article in listed order (EN+ZH). */
+(function () {
+  var current = -1; var opening = false;
+  function sec() { return document.getElementById("teachings"); }
+  function arts() { var s = sec(); if (s === null) return []; return Array.prototype.slice.call(s.querySelectorAll("article")).filter(function (a) { return a.classList.contains("embed-seq-chapter") === false && a.closest(".embed-source-panel") === null; }); }
+  function isZh() { return (document.documentElement.lang || "").indexOf("zh") === 0; }
+  function prevLabel() { return isZh() ? "‹ 上一篇教法" : "‹ Previous teaching"; }
+  function nextLabel() { return isZh() ? "下一篇教法 ›" : "Next teaching ›"; }
+  function genericPrev() { return isZh() ? "‹ 上一篇" : "‹ Previous"; }
+  function genericNext() { return isZh() ? "下一篇 ›" : "Next ›"; }
+  function expandedLink(art) { return art.querySelector(".embed-expanded a, a.embed-expanded"); }
+  function detect() {
+    var list = arts(); if (list.length === 0) return -1;
+    var hidden = 0, visible = -1;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].classList.contains("embed-short-hidden")) hidden++; else visible = i;
+      var panel = list[i].querySelector(".embed-source-panel");
+      if (panel && list[i].classList.contains("embed-short-hidden") === false && panel.offsetParent !== null) return i;
+    }
+    if (hidden === list.length - 1 && visible >= 0) return visible;
+    return -1;
+  }
+  function relabel() {
+    var s = sec(); if (s === null) return;
+    var found = detect(); if (found >= 0) current = found;
+    if (found < 0 && current >= 0) { var a = arts()[current]; if (a === undefined || a.classList.contains("embed-short-hidden")) current = -1; }
+    if (opening === false && arts().filter(function (a) { return a.classList.contains("embed-short-hidden"); }).length === 0) current = -1; var btns = s.querySelectorAll(".plf-nav-top button, .plf-nav-bottom button");
+    Array.prototype.forEach.call(btns, function (b) {
+      var t = (b.textContent || "").trim();
+      var isPrev = t.indexOf("Previous") >= 0 || t.indexOf("上一篇") >= 0;
+      var isNext = t.indexOf("Next") >= 0 || t.indexOf("下一篇") >= 0;
+      if (isPrev === false && isNext === false) return;
+      { b.textContent = isPrev ? prevLabel() : nextLabel(); b.setAttribute("data-teach-step", isPrev ? "-1" : "1"); }
+      
+    });
+  }
+  function resetHidden() {
+    var s = sec(); if (s === null) return;
+    Array.prototype.forEach.call(s.querySelectorAll(".embed-short-hidden"), function (el) { el.classList.remove("embed-short-hidden"); });
+  }
+  function scrollTop() { var s = sec(); if (s) window.scrollTo(0, Math.max(0, s.getBoundingClientRect().top + window.pageYOffset - 70)); }
+  function fixVisibility(i) { var art = arts()[i]; if (art === undefined) return; arts().forEach(function (a) { var keep = (a === art || a.contains(art)); if (keep) a.classList.remove("embed-short-hidden"); else a.classList.add("embed-short-hidden"); }); var node = art; while (node && node !== sec()) { if (node.classList) node.classList.remove("embed-short-hidden"); node = node.parentElement; } }
+  function openTeaching(i) {
+    var list = arts(); if (i < 0 || i >= list.length) return false;
+    var prev = current; current = i; opening = true;
+    function finish() {
+      var art = arts()[i]; var link = art ? expandedLink(art) : null;
+      if (link) { link.click(); }
+      else if (art) {
+        resetHidden();
+        arts().forEach(function (a, j) { if (j === i) a.classList.remove("embed-short-hidden"); else a.classList.add("embed-short-hidden"); });
+        var s2 = sec(); var seen = false;
+        Array.prototype.forEach.call(s2.children, function (ch) { if (ch === art) { seen = true; return; } if (seen && String(ch.className).indexOf("plf-nav") < 0) ch.classList.add("embed-short-hidden"); });
+      }
+      current = i;
+      setTimeout(function () { opening = false; current = i; fixVisibility(i); relabel(); scrollTop(); }, 600);
+      setTimeout(function () { var a2=arts()[i]; var p2=a2 ? a2.querySelector(".embed-source-panel") : null; var l2=a2 ? expandedLink(a2) : null; if (l2 && (p2 === null || p2.offsetParent === null)) l2.click(); current = i; fixVisibility(i); relabel(); scrollTop(); }, 1400); setTimeout(function () { current = i; fixVisibility(i); relabel(); }, 2200);
+    }
+    var panel = sec() ? sec().querySelector(".embed-source-panel") : null;
+    if (panel && panel.offsetParent !== null && prev >= 0 && prev !== i) {
+      var closeBtn = null;
+      Array.prototype.forEach.call(sec().querySelectorAll("button"), function (b) { var t = (b.textContent || "").trim(); if (t === "Close" || t.indexOf("关闭") >= 0) closeBtn = b; });
+      if (closeBtn) closeBtn.click();
+      setTimeout(finish, 600);
+    } else finish();
+    return true;
+  }
+  function goSection(id) {
+    current = -1; resetHidden(); relabel();
+    var tab = document.querySelector("[data-target=\"" + id + "\"], [data-tab=\"" + id + "\"], a[href=\"#" + id + "\"]");
+    if (tab) tab.click(); else location.hash = "#" + id;
+  }
+  window.addEventListener("click", function (e) {
+    var s = sec(); if (s === null || s.contains(e.target) === false) return;
+    var btn = e.target.closest ? e.target.closest(".plf-nav-top button[data-teach-step], .plf-nav-bottom button[data-teach-step]") : null;
+    if (btn) {
+      var step = parseInt(btn.getAttribute("data-teach-step"), 10);
+      var target = current < 0 ? (step > 0 ? 0 : -1) : current + step;
+      e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      if (target >= 0 && target < arts().length) openTeaching(target);
+      else goSection(step > 0 ? "meditation" : "schools");
+      return;
+    }
+    var link = e.target.closest ? e.target.closest(".embed-expanded a, a.embed-expanded") : null;
+    if (link) { var art = link.closest("article"); var idx = arts().indexOf(art); if (idx >= 0) { current = idx; setTimeout(relabel, 400); setTimeout(relabel, 1300); } return; }
+    var h = e.target.closest ? e.target.closest("article > h3") : null;
+    if (h && detect() < 0) { var idx2 = arts().indexOf(h.parentElement); if (idx2 >= 0) { e.preventDefault(); openTeaching(idx2); } }
+  }, true);
+  function init() { if (document.getElementById("teach-nav-style") === null) { var st=document.createElement("style"); st.id="teach-nav-style"; st.textContent="#teachings article .embed-source-panel ~ *:not(.plf-nav-top):not(.plf-nav-bottom){display:none}"; document.head.appendChild(st); }
+    arts().forEach(function (a) { var h = a.querySelector(":scope > h3"); if (h) { h.style.cursor = "pointer"; h.title = isZh() ? "打开这一篇教法" : "Open this teaching"; } });
+    relabel();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  setInterval(init, 700);
+})();
+/* Sticky floating nav for long/expanded pages (EN+ZH), mobile-first. */
+(function () {
+  var bar = null, btns = {};
+  function isZh() { return (document.documentElement.lang || "").indexOf("zh") === 0; }
+  function labels() {
+    if (isZh()) return { back: "← 返回", home: "⌂ 首页", menu: "☰ 菜单", top: "↑ 顶部/章节", prev: "‹ 上一篇", next: "下一篇 ›", prevT: "‹ 上一篇教法", nextT: "下一篇教法 ›" };
+    return { back: "← Back", home: "⌂ Home", menu: "☰ Menu", top: "↑ Top / Chapters", prev: "‹ Previous", next: "Next ›", prevT: "‹ Previous teaching", nextT: "Next teaching ›" };
+  }
+  function visibleSection() {
+    var secs = document.querySelectorAll("section[id]"); var best = null, bestScore = -1;
+    Array.prototype.forEach.call(secs, function (s) {
+      if (s.offsetParent === null && getComputedStyle(s).display === "none") return;
+      var r = s.getBoundingClientRect(); if (r.height === 0) return;
+      var mid = window.innerHeight / 2;
+      var score = (r.top <= mid && r.bottom >= mid) ? r.height : -Math.min(Math.abs(r.top - mid), Math.abs(r.bottom - mid));
+      if (score > bestScore) { bestScore = score; best = s; }
+    });
+    return best;
+  }
+  function findBtn(sec, words) {
+    if (sec === null) return null; var found = null;
+    Array.prototype.forEach.call(sec.querySelectorAll(".plf-nav-top button, .plf-nav-bottom button"), function (b) {
+      if (found) return; var t = (b.textContent || "").trim();
+      words.forEach(function (w) { if (t.indexOf(w) >= 0) found = b; });
+    });
+    return found;
+  }
+  function delegate(words) { var b = findBtn(visibleSection(), words); if (b) b.click(); }
+  function goTop() {
+    var sec = visibleSection();
+    var target = sec ? (sec.querySelector(".embed-chapter-list, .embed-source-panel, .reader-bar") || sec) : null;
+    if (target) window.scrollTo(0, Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - 80));
+    else window.scrollTo(0, 0);
+  }
+  function build() {
+    if (bar) return;
+    var st = document.createElement("style");
+    st.textContent = "#plf-sticky-nav{position:fixed;left:0;right:0;bottom:112px;z-index:9999;display:none;flex-wrap:wrap;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(255,251,240,.97);border-top:2px solid #c9a227;box-shadow:0 -2px 12px rgba(0,0,0,.18)}" +
+      "#plf-sticky-nav button{flex:1 1 22%;min-height:52px;padding:10px 6px;font-size:16px;font-weight:700;border-radius:12px;border:1px solid #c9a227;background:#fff8e1;color:#4a3500;cursor:pointer;touch-action:manipulation}" +
+      "#plf-sticky-nav button.plf-sticky-wide{flex:1 1 44%;background:#f3d27a}" +
+      "html.plf-sticky-on body{padding-bottom:290px}";
+    document.head.appendChild(st);
+    bar = document.createElement("nav"); bar.id = "plf-sticky-nav"; bar.setAttribute("aria-label", "Sticky navigation");
+    [["back", function () { delegate(["Back", "返回"]); }], ["home", function () { delegate(["Home", "首页"]); }], ["menu", function () { delegate(["Menu", "菜单"]); }], ["top", goTop], ["prev", function () { delegate(["Previous", "上一篇"]); }], ["next", function () { delegate(["Next", "下一篇"]); }]].forEach(function (pair) {
+      var b = document.createElement("button"); b.type = "button"; if (pair[0] === "prev" || pair[0] === "next") b.className = "plf-sticky-wide";
+      b.addEventListener("click", pair[1]); btns[pair[0]] = b; bar.appendChild(b);
+    });
+    document.body.appendChild(bar);
+  }
+  function update() {
+    build(); var sec = visibleSection(); var L = labels();
+    var panel = document.querySelector(".embed-source-panel");
+    var panelVisible = panel && panel.offsetParent !== null;
+    var longPage = document.documentElement.scrollHeight > window.innerHeight * 2.2;
+    var show = (panelVisible || (longPage && window.pageYOffset > 500)) && sec && sec.id !== "home";
+    bar.style.display = show ? "flex" : "none";
+    document.documentElement.classList.toggle("plf-sticky-on", !!show);
+    if (show === false || show === undefined) return;
+    btns.back.textContent = L.back; btns.home.textContent = L.home; btns.menu.textContent = L.menu; btns.top.textContent = L.top;
+    var teaching = sec.id === "teachings";
+    btns.prev.textContent = teaching ? L.prevT : L.prev;
+    btns.next.textContent = teaching ? L.nextT : L.next;
+  }
+  function init() { build(); update(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  window.addEventListener("scroll", update, { passive: true });
+  setInterval(update, 700);
+})();
