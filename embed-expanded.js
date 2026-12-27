@@ -420,7 +420,7 @@ function openPanel(panel, vol) {
       }
       current = i;
       setTimeout(function () { opening = false; current = i; fixVisibility(i); relabel(); scrollTop(); }, 600);
-      setTimeout(function () { var a2=arts()[i]; var p2=a2 ? a2.querySelector(".embed-source-panel") : null; var l2=a2 ? expandedLink(a2) : null; if (l2 && (p2 === null || p2.offsetParent === null)) l2.click(); current = i; fixVisibility(i); relabel(); scrollTop(); }, 1400); setTimeout(function () { current = i; fixVisibility(i); relabel(); }, 2200);
+      setTimeout(function () { var a2=arts()[i]; var p2=a2 ? a2.querySelector(".embed-source-panel") : null; var l2=a2 ? expandedLink(a2) : null; if (l2 && p2 === null) l2.click(); current = i; fixVisibility(i); relabel(); scrollTop(); }, 1400); setTimeout(function () { current = i; fixVisibility(i); relabel(); }, 2200);
     }
     var panel = sec() ? sec().querySelector(".embed-source-panel") : null;
     if (panel && panel.offsetParent !== null && prev >= 0 && prev !== i) {
