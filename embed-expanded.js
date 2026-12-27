@@ -464,8 +464,8 @@ function openPanel(panel, vol) {
   var bar = null, btns = {};
   function isZh() { return (document.documentElement.lang || "").indexOf("zh") === 0; }
   function labels() {
-    if (isZh()) return { back: "← 返回", home: "⌂ 首页", menu: "☰ 菜单", top: "↑ 顶部", prev: "‹ 上一篇", next: "下一篇 ›", prevT: "‹ 上一篇教法", nextT: "下一篇教法 ›" };
-    return { back: "← Back", home: "⌂ Home", menu: "☰ Menu", top: "↑ Top", prev: "‹ Prev", next: "Next ›", prevT: "‹ Previous teaching", nextT: "Next teaching ›" };
+    if (isZh()) return { back: "返回", home: "首页", menu: "菜单", top: "顶部", prev: "‹ 上一篇", next: "下一篇 ›", prevT: "‹ 上一篇教法", nextT: "下一篇教法 ›" };
+    return { back: "Back", home: "Home", menu: "Menu", top: "Top", prev: "‹ Prev", next: "Next ›", prevT: "‹ Previous teaching", nextT: "Next teaching ›" };
   }
   function visibleSection() {
     var secs = document.querySelectorAll("section[id]"); var best = null, bestScore = -1;
@@ -497,7 +497,7 @@ function openPanel(panel, vol) {
     if (bar) return;
     var st = document.createElement("style");
     st.textContent = "#plf-sticky-nav{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;flex-wrap:nowrap;gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(255,251,240,.97);border-top:2px solid #c9a227;box-shadow:0 -2px 12px rgba(0,0,0,.18)}" +
-      "#plf-sticky-nav button{flex:1 1 0;min-width:0;min-height:48px;padding:8px 2px;font-size:15px;white-space:nowrap;font-weight:700;border-radius:12px;border:1px solid #c9a227;background:#fff8e1;color:#4a3500;cursor:pointer;touch-action:manipulation}" +
+      "#plf-sticky-nav button{flex:1 1 0;min-width:0;min-height:48px;padding:8px 0;font-size:13px;letter-spacing:-.2px;overflow:hidden;white-space:nowrap;font-weight:700;border-radius:12px;border:1px solid #c9a227;background:#fff8e1;color:#4a3500;cursor:pointer;touch-action:manipulation}" +
       "#plf-sticky-nav button.plf-sticky-wide{flex:1.15 1 0;background:#f3d27a}" +
       "html.plf-sticky-on body{padding-bottom:76px}html.plf-sticky-on .phonebar{display:none!important}";
     document.head.appendChild(st);
@@ -528,4 +528,4 @@ function openPanel(panel, vol) {
   setInterval(update, 700);
 })();
 
-(function(){function fix(){var arts=document.querySelectorAll(".embed-seq-chapter");arts.forEach(function(a,i){if(a.dataset.chNav)return;a.dataset.chNav=1;var nav=document.createElement("div");nav.className="embed-chapter-nav";nav.style.cssText="display:flex;justify-content:space-between;gap:12px;margin:24px 0";function btn(label,j){var b=document.createElement("button");b.textContent=label;b.disabled=j<0||j>=arts.length;b.onclick=function(){arts[j].scrollIntoView({behavior:"smooth"});};return b;}nav.appendChild(btn("← Previous chapter",i-1));nav.appendChild(btn("Next chapter →",i+1));a.appendChild(nav);var card=a.parentElement?a.parentElement.closest("article"):null;if(card){var seen=false;Array.prototype.forEach.call(card.children,function(c){if(c.contains(a)||c.querySelector(".embed-seq-chapter,.embed-chapter-list")){seen=true;return;}if(seen&&/bar|nav|btn|button/i.test(c.className||"")==false)c.style.display="none";});}});}setInterval(fix,800);})();
+(function(){function fix(){var arts=document.querySelectorAll(".embed-seq-chapter");arts.forEach(function(a,i){if(a.dataset.chNav)return;a.dataset.chNav=1;var nav=document.createElement("div");nav.className="embed-chapter-nav";nav.style.cssText="display:flex;justify-content:space-between;gap:12px;margin:24px 0";function btn(label,j){var b=document.createElement("button");b.textContent=label;b.disabled=j<0||j>=arts.length;b.onclick=function(){arts[j].scrollIntoView({behavior:"smooth"});};return b;}nav.appendChild(btn("Previous chapter",i-1));nav.appendChild(btn("Next chapter →",i+1));a.appendChild(nav);var card=a.parentElement?a.parentElement.closest("article"):null;if(card){var seen=false;Array.prototype.forEach.call(card.children,function(c){if(c.contains(a)||c.querySelector(".embed-seq-chapter,.embed-chapter-list")){seen=true;return;}if(seen&&/bar|nav|btn|button/i.test(c.className||"")==false)c.style.display="none";});}});}setInterval(fix,800);})();
