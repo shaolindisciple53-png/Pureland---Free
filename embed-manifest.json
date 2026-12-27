@@ -10507,42 +10507,42 @@
    }
   ],
   "guiyi": [
-   [
-    "01-expanded-overview-what-taking-refuge-means.json",
-    "Chapter 1 · Overview: What Taking Refuge Means"
-   ],
-   [
-    "02-expanded-refuge-in-the-buddha.json",
-    "Chapter 2 · Refuge in the Buddha"
-   ],
-   [
-    "03-expanded-refuge-in-the-dharma.json",
-    "Chapter 3 · Refuge in the Dharma"
-   ],
-   [
-    "04-expanded-refuge-in-the-sangha.json",
-    "Chapter 4 · Refuge in the Sangha"
-   ],
-   [
-    "05-expanded-how-to-take-refuge.json",
-    "Chapter 5 · How to Take Refuge: Formal Ceremony and at Home Alone"
-   ],
-   [
-    "06-expanded-daily-refuge-practice.json",
-    "Chapter 6 · Daily Refuge Practice"
-   ],
-   [
-    "07-expanded-refuge-and-the-five-precepts.json",
-    "Chapter 7 · Refuge and the Five Precepts"
-   ],
-   [
-    "08-expanded-refuge-and-pure-land-practice.json",
-    "Chapter 8 · Refuge and Pure Land Practice"
-   ],
-   [
-    "09-expanded-cultivating-blessings-merit-and-wisdom-through-refuge.json",
-    "Chapter 9 · Cultivating Blessings, Merit and Wisdom through Refuge"
-   ]
+   {
+    "file": "./library/guiyi/01-expanded-overview-what-taking-refuge-means.json",
+    "title": "Chapter 1 · Overview: What Taking Refuge Means"
+   },
+   {
+    "file": "./library/guiyi/02-expanded-refuge-in-the-buddha.json",
+    "title": "Chapter 2 · Refuge in the Buddha"
+   },
+   {
+    "file": "./library/guiyi/03-expanded-refuge-in-the-dharma.json",
+    "title": "Chapter 3 · Refuge in the Dharma"
+   },
+   {
+    "file": "./library/guiyi/04-expanded-refuge-in-the-sangha.json",
+    "title": "Chapter 4 · Refuge in the Sangha"
+   },
+   {
+    "file": "./library/guiyi/05-expanded-how-to-take-refuge.json",
+    "title": "Chapter 5 · How to Take Refuge: Formal Ceremony and at Home Alone"
+   },
+   {
+    "file": "./library/guiyi/06-expanded-daily-refuge-practice.json",
+    "title": "Chapter 6 · Daily Refuge Practice"
+   },
+   {
+    "file": "./library/guiyi/07-expanded-refuge-and-the-five-precepts.json",
+    "title": "Chapter 7 · Refuge and the Five Precepts"
+   },
+   {
+    "file": "./library/guiyi/08-expanded-refuge-and-pure-land-practice.json",
+    "title": "Chapter 8 · Refuge and Pure Land Practice"
+   },
+   {
+    "file": "./library/guiyi/09-expanded-cultivating-blessings-merit-and-wisdom-through-refuge.json",
+    "title": "Chapter 9 · Cultivating Blessings, Merit and Wisdom through Refuge"
+   }
   ],
   "xiaodao": [
    {
