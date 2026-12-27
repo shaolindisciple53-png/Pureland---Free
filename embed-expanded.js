@@ -374,7 +374,7 @@ function openPanel(panel, vol) {
   function nextLabel() { return isZh() ? "下一篇教法 ›" : "Next teaching ›"; }
   function genericPrev() { return isZh() ? "‹ 上一篇" : "‹ Previous"; }
   function genericNext() { return isZh() ? "下一篇 ›" : "Next ›"; }
-  function expandedLink(art) { return art.querySelector(".embed-expanded a, a.embed-expanded"); }
+  function expandedLink(art) { var links = art.querySelectorAll(".embed-expanded a, a.embed-expanded"); for (var k = 0; k < links.length; k++) { if (links[k].closest("article") === art) return links[k]; } return null; }
   function detect() {
     var list = arts(); if (list.length === 0) return -1;
     var hidden = 0, visible = -1;
