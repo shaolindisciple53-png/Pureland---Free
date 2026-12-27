@@ -10111,35 +10111,51 @@
   "sanxiang": [
    {
     "file": "./library/sanxiang/01-expanded-overview-three-marks.json",
-    "title": "01. Expanded Teachings — The Three Marks 《三法印》: Overview: Three Marks Stamped on Everything"
+    "title": "01. Expanded Teachings - The Three Marks: Overview, Three Marks and One Diagnosis"
    },
    {
-    "file": "./library/sanxiang/02-expanded-impermanence-anicca.json",
-    "title": "02. Expanded Teachings — The Three Marks 《三法印》: Impermanence: Everything Conditioned Changes"
+    "file": "./library/sanxiang/02-expanded-impermanence.json",
+    "title": "02. Expanded Teachings - The Three Marks: Impermanence in Body, Mind, Relationships and World"
    },
    {
-    "file": "./library/sanxiang/03-expanded-unsatisfactoriness-dukkha.json",
-    "title": "03. Expanded Teachings — The Three Marks 《三法印》: Unsatisfactoriness: Nothing Conditioned Can Finally Satisfy"
+    "file": "./library/sanxiang/03-expanded-dukkha.json",
+    "title": "03. Expanded Teachings - The Three Marks: Dukkha, the Three Kinds of Unsatisfactoriness"
    },
    {
-    "file": "./library/sanxiang/04-expanded-not-self-anatta.json",
-    "title": "04. Expanded Teachings — The Three Marks 《三法印》: Not-Self: No Owner Behind Experience"
+    "file": "./library/sanxiang/04-expanded-anatta.json",
+    "title": "04. Expanded Teachings - The Three Marks: Anatta, Five Aggregates and No Controller"
    },
    {
-    "file": "./library/sanxiang/05-expanded-seeing-three-marks-loosens-clinging.json",
-    "title": "05. Expanded Teachings — The Three Marks 《三法印》: Seeing the Three Marks Loosens Clinging"
+    "file": "./library/sanxiang/05-expanded-seeing-three-together.json",
+    "title": "05. Expanded Teachings - The Three Marks: Seeing the Three Together Loosens Clinging"
    },
    {
-    "file": "./library/sanxiang/06-expanded-three-marks-and-pure-land-reliance.json",
-    "title": "06. Expanded Teachings — The Three Marks 《三法印》: The Three Marks and Pure Land Reliance"
+    "file": "./library/sanxiang/06-expanded-wrong-views.json",
+    "title": "06. Expanded Teachings - The Three Marks: Wrong Views, Eternalism and Nihilism"
    },
    {
-    "file": "./library/sanxiang/07-expanded-three-marks-in-daily-life.json",
-    "title": "07. Expanded Teachings - The Three Marks in Daily Life"
+    "file": "./library/sanxiang/07-expanded-contemplation-meditation.json",
+    "title": "07. Expanded Teachings - The Three Marks: Contemplation Step by Step"
    },
    {
-    "file": "./library/sanxiang/08-expanded-cultivating-blessings-merit-wisdom.json",
-    "title": "08. Expanded Teachings - Cultivating Blessings, Merit and Wisdom through the Three Marks"
+    "file": "./library/sanxiang/08-expanded-grief-illness-ageing-death.json",
+    "title": "08. Expanded Teachings - The Three Marks: Grief, Illness, Ageing and Death"
+   },
+   {
+    "file": "./library/sanxiang/09-expanded-pure-land-reliance.json",
+    "title": "09. Expanded Teachings - The Three Marks: Pure Land Reliance, Faith, Vow and Nianfo"
+   },
+   {
+    "file": "./library/sanxiang/10-expanded-daily-life.json",
+    "title": "10. Expanded Teachings - The Three Marks in Daily Life"
+   },
+   {
+    "file": "./library/sanxiang/11-expanded-blessings-merit-wisdom.json",
+    "title": "11. Expanded Teachings - Cultivating Blessings, Merit and Wisdom through the Three Marks"
+   },
+   {
+    "file": "./library/sanxiang/12-expanded-lifetime-practice.json",
+    "title": "12. Expanded Teachings - The Three Marks: A Lifetime Practice, Foundation First"
    }
   ],
   "wuyun": [
