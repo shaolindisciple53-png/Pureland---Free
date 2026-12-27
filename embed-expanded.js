@@ -37,7 +37,7 @@
   function manifest() {
     if (!manifestP || manifestZH !== ZH) {
       manifestZH = ZH;
-      manifestP = fetch(ZH ? "./embed-manifest-zh.json?v=20261227refuge9" : "./embed-manifest.json?v=20261227seq")
+      manifestP = fetch(ZH ? "./embed-manifest-zh.json?v=20261227refuge9" : "./embed-manifest.json?v=20261227refuge9")
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     }
     return manifestP;
