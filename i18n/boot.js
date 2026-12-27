@@ -47,7 +47,7 @@
     setLang: function (next) {
       if (next !== "zh" && next !== "ja") next = "en";
       persistLang(next);
-      location.href = urlWithLang(next);
+      try{document.dispatchEvent(new CustomEvent("plf:save-place"));sessionStorage.setItem("plf-lang-switch","1");}catch(e){} location.replace(urlWithLang(next));
     }
   };
 

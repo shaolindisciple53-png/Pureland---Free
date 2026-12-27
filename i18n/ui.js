@@ -51,7 +51,7 @@ window.PLF_UI = {
     home: "首页",
     videos: "视频",
     videosIntro: "Facebook 链接稍后添加。",
-    backHome: "← 首页",
+    navBack: "返回", navHome: "主页", navMenu: "菜单", navPrev: "上一篇", navNext: "下一篇", navClose: "关闭", backHome: "← 首页",
     tapOne: "点一项——每一项都有自己的长页",
     tapLink: "点一个链接——每一项都有自己的详细页",
     previous: "上一页",

@@ -76,8 +76,8 @@
   }
   function openPanel(panel, vol) {
     var L = labels();
-    if (!panel.hidden) { panel.hidden = true; return; }
-    panel.hidden = false;
+    if (!panel.hidden) { panel.hidden = true; document.dispatchEvent(new CustomEvent("plf:nav-panel",{detail:{vol:vol,open:false}})); return; }
+    panel.hidden = false; document.dispatchEvent(new CustomEvent("plf:nav-panel",{detail:{vol:vol,open:true}}));
     if (panel.dataset.loaded === vol + (ZH ? ":zh" : ":en")) return;
     panel.innerHTML = "<p>" + L.loading + "</p>";
     manifest().then(function (m) {
@@ -96,7 +96,7 @@
       panel.querySelectorAll("a[data-i]").forEach(function (a) {
         a.addEventListener("click", function (e) {
           e.preventDefault();
-          renderChapter(box, chapters[+a.dataset.i].file);
+          renderChapter(box, chapters[+a.dataset.i].file); document.dispatchEvent(new CustomEvent("plf:nav-panel",{detail:{vol:vol,open:true,file:chapters[+a.dataset.i].file}}));
           box.scrollIntoView({ block: "start" });
         });
       });
