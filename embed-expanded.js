@@ -37,7 +37,7 @@
   function manifest() {
     if (!manifestP || manifestZH !== ZH) {
       manifestZH = ZH;
-      manifestP = fetch(ZH ? "./embed-manifest-zh.json?v=20261227refuge11" : "./embed-manifest.json?v=20261227refuge11")
+      manifestP = fetch(ZH ? "./embed-manifest-zh.json?v=20261227refuge12" : "./embed-manifest.json?v=20261227refuge12")
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     }
     return manifestP;
@@ -61,7 +61,7 @@
   function renderChapter(box, file) {
     var L = labels();
     box.innerHTML = "<p>" + L.loading + "</p>";
-    fetch(file).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    fetch(file+"?v=20261227refuge12").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {
         var html = "<h4>" + esc(d.title || "") + "</h4>";
         (d.blocks || []).forEach(function (b) {
