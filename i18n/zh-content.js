@@ -1,21 +1,10 @@
 /* Fully translated Simplified Chinese sections. English HTML in index.html is unchanged. */
 window.PLF_ZH_SECTIONS = {};
 
-window.PLF_ZH_SECTIONS.foundation = `<section id="foundation"><h2>基础先导 · 先打基础</h2><p class="intro">出处在前 · 原文在前 · 讲解（非原文）在后。释迦牟尼佛的一生、四圣谛（原文）、三法印、因果与轮回、十二因缘——先打基础，再入净土。</p>
-<article class="life-card">
-<h3>释迦牟尼佛的一生</h3>
-<p>大约两千五百年前，一位名叫<strong>悉达多·乔达摩</strong>的王子出生在蓝毗尼（今尼泊尔境内）。他在王宫中长大，生活优裕，被刻意隔开，不见人间苦。</p>
-<p>他走出宫殿，见到四种景象：<strong>老人、病人、死人</strong>，以及一位<strong>安详的出家沙门</strong>。他明白：无论贫富，人人都会老、会病、会死。于是他离开王宫，去寻找出离苦的道路。</p>
-<p>经过多年苦行，他在<strong>菩提树</strong>下觉悟，成为<strong>佛陀</strong>，意为“觉者”。此后四十五年，他走村串乡，向一切愿意听的人免费说法。</p>
-<p>有早期经文处，先引原文；没有原文处，如实标明是后来的注释传统：如履水、知他心、知宿命、天眼天耳；目犍连；央掘摩罗；迦叶与火。神通从来不是目标——教诫才是最上的神变。</p>
-<div class="pills">
-<button type="button" class="pill solid" data-go="section:buddha">佛陀介绍——详解 →</button>
-<button type="button" class="pill" data-go="section:powers">神通与事迹 →</button>
-<button type="button" class="pill" data-go="section:truths">四圣谛详解——三法印、五蕴、因果 →</button>
-</div>
-</article>
+window.PLF_ZH_SECTIONS.foundation = `<section id="foundation"><h2>基础先导 · 先打基础</h2><p class="intro">出处在前 · 原文在前 · 讲解（非原文）在后。四圣谛（原文）、三法印、因果与轮回、十二因缘——先打基础，再入净土。</p>
+
 <div class="truth-wrap">
-<h3>四圣谛</h3>
+<h3>四圣谛</h3><div class="pills"><button type="button" class="pill" data-go="section:truths">四圣谛详解 — 20 页</button></div>
 <p class="source">原文出处：后汉安世高译《佛说转法轮经》（大正藏 T0109），与《杂阿含经》转法轮教说同一法义。此处用汉译原文，简体排印。</p>
 <p class="orig-label"><strong>原文——按经文次第，不简化：</strong></p>
 <article><h3>1. 苦圣谛</h3><p class="quote">「何谓为苦？谓生老苦、病苦，忧、悲、恼苦，怨憎会苦，所爱别苦，求不得苦，要从五阴受盛为苦。」</p></article>
