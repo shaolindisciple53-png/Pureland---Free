@@ -496,10 +496,10 @@ function openPanel(panel, vol) {
   function build() {
     if (bar) return;
     var st = document.createElement("style");
-    st.textContent = "#plf-sticky-nav{position:fixed;left:0;right:0;bottom:112px;z-index:9999;display:none;flex-wrap:wrap;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(255,251,240,.97);border-top:2px solid #c9a227;box-shadow:0 -2px 12px rgba(0,0,0,.18)}" +
-      "#plf-sticky-nav button{flex:1 1 22%;min-height:52px;padding:10px 6px;font-size:16px;font-weight:700;border-radius:12px;border:1px solid #c9a227;background:#fff8e1;color:#4a3500;cursor:pointer;touch-action:manipulation}" +
-      "#plf-sticky-nav button.plf-sticky-wide{flex:1 1 44%;background:#f3d27a}" +
-      "html.plf-sticky-on body{padding-bottom:290px}";
+    st.textContent = "#plf-sticky-nav{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;flex-wrap:nowrap;gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(255,251,240,.97);border-top:2px solid #c9a227;box-shadow:0 -2px 12px rgba(0,0,0,.18)}" +
+      "#plf-sticky-nav button{flex:1 1 0;min-width:0;min-height:48px;padding:8px 2px;font-size:15px;white-space:nowrap;font-weight:700;border-radius:12px;border:1px solid #c9a227;background:#fff8e1;color:#4a3500;cursor:pointer;touch-action:manipulation}" +
+      "#plf-sticky-nav button.plf-sticky-wide{flex:1.15 1 0;background:#f3d27a}" +
+      "html.plf-sticky-on body{padding-bottom:76px}html.plf-sticky-on .phonebar{display:none!important}";
     document.head.appendChild(st);
     bar = document.createElement("nav"); bar.id = "plf-sticky-nav"; bar.setAttribute("aria-label", "Sticky navigation");
     [["back", function () { delegate(["Back", "返回"]); }], ["home", function () { delegate(["Home", "首页"]); }], ["menu", function () { delegate(["Menu", "菜单"]); }], ["top", goTop], ["prev", function () { delegate(["Previous", "上一篇"]); }], ["next", function () { delegate(["Next", "下一篇"]); }]].forEach(function (pair) {
