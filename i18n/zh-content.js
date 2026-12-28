@@ -11,6 +11,13 @@ window.PLF_ZH_SECTIONS.foundation = `<section id="foundation"><h2>基础先导 �
 <article><h3>2. 苦集圣谛</h3><p class="quote">「何谓苦习？谓从爱故而令复有乐性，不离在在贪憙，欲爱、色爱、不色之爱，是习为苦。」</p></article>
 <article><h3>3. 苦灭圣谛</h3><p class="quote">「何谓苦尽？谓觉从爱复有所乐，婬念不受，不念无余无婬，舍之无复，如是为习尽。」</p></article>
 <article><h3>4. 苦灭道圣谛</h3><p class="quote">「何谓苦习尽欲受道？谓受行八直道，正见、正思、正言、正行、正命、正治、正志、正定，是为苦习尽受道真谛也。」</p></article>
+<p>讲解（非原文）：四圣谛是佛初转法轮所说。苦不是叫人悲观，而是如实看见生命的逼迫。集是爱取。灭是爱尽。道就是八正道。先打这个基础，再入净土，念佛才不会变成逃避因果。</p>
+</div>
+<div class="reading-card path-card">
+<h3>八正道</h3>
+<p class="source">原文出处：《佛说转法轮经》列出八直之道；各支详细定义另见相应部、长部相关经。此处先列经中名称。</p>
+<p class="orig-label"><strong>原文——八正道的名称：</strong></p>
+<p class="quote">「一曰正见，二曰正思，三曰正言，四曰正行，五曰正命，六曰正治，七曰正志，八曰正定。」</p>
 <p class="cleanlink">→ <button type="button" data-go="section:eightfold">八正道详解——八支</button></p>
 </div>
 <article><h3>三法印</h3><p>讲解（非原文）：诸行无常：一切有为法都在变。诸受是苦：正因为会变，执取就会痛。诸法无我：没有一个不变的“灵魂”住在里面，只有色与心一起变化。</p></article>
