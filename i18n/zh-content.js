@@ -4,27 +4,14 @@ window.PLF_ZH_SECTIONS = {};
 window.PLF_ZH_SECTIONS.foundation = `<section id="foundation"><h2>基础先导 · 先打基础</h2><p class="intro">出处在前 · 原文在前 · 讲解（非原文）在后。四圣谛（原文）、三法印、因果与轮回、十二因缘——先打基础，再入净土。</p>
 
 <div class="truth-wrap">
-<h3>四圣谛</h3><div class="pills"><button type="button" class="pill" data-go="section:truths">四圣谛详解 — 20 页</button></div>
+<h3>四圣谛</h3><p class="cleanlink">→ <button type="button" data-go="section:truths">四圣谛详解 - 20 页</button></p>
 <p class="source">原文出处：后汉安世高译《佛说转法轮经》（大正藏 T0109），与《杂阿含经》转法轮教说同一法义。此处用汉译原文，简体排印。</p>
 <p class="orig-label"><strong>原文——按经文次第，不简化：</strong></p>
 <article><h3>1. 苦圣谛</h3><p class="quote">「何谓为苦？谓生老苦、病苦，忧、悲、恼苦，怨憎会苦，所爱别苦，求不得苦，要从五阴受盛为苦。」</p></article>
 <article><h3>2. 苦集圣谛</h3><p class="quote">「何谓苦习？谓从爱故而令复有乐性，不离在在贪憙，欲爱、色爱、不色之爱，是习为苦。」</p></article>
 <article><h3>3. 苦灭圣谛</h3><p class="quote">「何谓苦尽？谓觉从爱复有所乐，婬念不受，不念无余无婬，舍之无复，如是为习尽。」</p></article>
 <article><h3>4. 苦灭道圣谛</h3><p class="quote">「何谓苦习尽欲受道？谓受行八直道，正见、正思、正言、正行、正命、正治、正志、正定，是为苦习尽受道真谛也。」</p></article>
-<p>讲解（非原文）：四圣谛是佛初转法轮所说。苦不是叫人悲观，而是如实看见生命的逼迫。集是爱取。灭是爱尽。道就是八正道。先打这个基础，再入净土，念佛才不会变成逃避因果。</p>
-</div>
-<div class="reading-card path-card">
-<h3>八正道</h3>
-<p class="source">原文出处：《佛说转法轮经》列出八直之道；各支详细定义另见相应部、长部相关经。此处先列经中名称。</p>
-<p class="orig-label"><strong>原文——八正道的名称：</strong></p>
-<p class="quote">「一曰正见，二曰正思，三曰正言，四曰正行，五曰正命，六曰正治，七曰正志，八曰正定。」</p>
-<p>讲解（非原文）：正命有灰色地带，要看是否伤害、动机是否诚实。布施另有长页，说明如何培福：布施、持戒、修行。</p>
-<div class="pills">
-<button type="button" class="pill solid" data-go="section:eightfold">打开八正道详解——八支全列 →</button>
-<button type="button" class="pill" data-go="article:Right Livelihood — extra long">正命——加长页</button>
-<button type="button" class="pill" data-go="article:Generosity — dāna">布施</button>
-<button type="button" class="pill" data-go="article:How to cultivate blessings and merit">福德——如何培植</button>
-</div>
+<p class="cleanlink">→ <button type="button" data-go="section:eightfold">八正道详解——八支</button></p>
 </div>
 <article><h3>三法印</h3><p>讲解（非原文）：诸行无常：一切有为法都在变。诸受是苦：正因为会变，执取就会痛。诸法无我：没有一个不变的“灵魂”住在里面，只有色与心一起变化。</p></article>
 <article><h3>因果与轮回</h3><p>讲解（非原文）：业就是行为。身、口、意所造，都会留下种子。善种感乐，恶种感苦。没有谁在外面赏罚，只是因果，如种稻得稻。死后，爱取把心识之流带到新的一生——人或畜生或其他道——一次又一次。这个循环叫做轮回。</p></article>
@@ -32,9 +19,7 @@ window.PLF_ZH_SECTIONS.foundation = `<section id="foundation"><h2>基础先导 �
 <h3>十二因缘</h3>
 <p class="chain">无明 → 行 → 识 → 名色 → 六入 → 触 → 受 → 爱 → 取 → 有 → 生 → 老死</p>
 <p>讲解（非原文）：没有一法独自存在，一切都依条件而生：此有故彼有，此灭故彼灭。种子需要土壤、水和阳光。苦需要无明与爱。条件去掉，结果就不能生。这是佛最深的教法，也是解脱之所以可能的原因。十二因缘另有长页：先列原文，再作讲解。</p>
-<div class="pills">
-<button type="button" class="pill solid" data-go="section:dependent">打开十二因缘——原文与十二支 →</button>
-</div>
+<p class="cleanlink">→ <button type="button" data-go="section:dependent">十二因缘——原文与十二支</button></p>
 </article>
 </section>`;
 
