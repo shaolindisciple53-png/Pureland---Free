@@ -13,7 +13,8 @@ window.PLF_ZH_LIB_VOLS = {
   dhpcommentary20: true,
   dhpcommentary21: true,
   dhpcommentary22: true,
-  dhpcommentary23: true
+  dhpcommentary23: true,
+  dhpcommentary24: true
 };
 
 window.PLF_ZH_SECTIONS.chinkung = `<section id="chinkung" class="library-sec"><h2>净空法师——净空</h2><p class="intro">八章。教法依经典处，原文在前。净空法师公开的中文开示随后列出，标明为开示。讲解（非原文）在后。称念佛号——南无阿弥陀佛——就是念佛。</p>
